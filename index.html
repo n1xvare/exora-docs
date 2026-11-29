@@ -14,9 +14,21 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/img/settings.jpg">
-<link rel="stylesheet" href="assets/css/site.css?v=a00ab9204c">
+<link rel="stylesheet" href="assets/css/site.css?v=eb448be3e6">
+<script>
+  // decide before first paint whether the animated intro runs; if site.js never finishes it, show the page anyway
+  (function () {
+    var d = document.documentElement;
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) d.classList.add("js-motion");
+    window.__exoraLoaderGuard = setTimeout(function () {
+      var l = document.querySelector(".loader");
+      if (l) { l.remove(); document.body.classList.remove("is-loading"); d.classList.remove("js-motion"); }
+    }, 8000);
+  })();
+</script>
 </head>
 <body class="is-loading">
+<a class="skip" href="#demo">Skip to the live demo</a>
 
 <!-- outside the smooth wrapper: things fixed to the screen -->
 <div class="loader" aria-hidden="true">
@@ -32,7 +44,7 @@
     <a href="#demo">Try it</a>
     <a href="#features">Features</a>
     <a href="#world">3D mode</a>
-    <a href="docs/">Docs</a>
+    <a class="nav__keep" href="docs/">Docs</a>
     <a href="#price">Pricing</a>
   </nav>
   <a class="btn btn--small js-buy" href="#price"><span>Buy · $10</span></a>
@@ -83,7 +95,7 @@
       <p class="demo__note js-up">Every frame here was rendered from the real library running the example script, so it looks exactly like it does in game. Switch pages and tabs, flip toggles, drag sliders, open dropdowns and the gear menus, change the accent with the two dots, switch to light with the moon. Grab the logo, the page bar or the tabs and drop them on another side of the window, inside or outside, just like in game.</p>
     </div>
     <div class="demo__grid">
-      <div class="demo__stage js-demo-stage"></div>
+      <div class="demo__stage js-demo-stage is-waiting" data-src="assets/demo/states.js?v=c93da1c897"></div>
       <aside class="demo__side">
         <div class="demo__ctl">
           <p class="demo__ctl-title">Theme</p>
@@ -214,15 +226,15 @@ Window:<span class="f">SetPinned</span>(<span class="k">true</span>) <span class
     </ul>
     <div class="price__cta js-up">
       <a class="btn btn--big js-buy" href="#price"><span>Buy on Discord</span></a>
-      <a class="btn btn--ghost" href="docs/"><span>Docs</span></a>
+      <a class="btn btn--ghost btn--big" href="docs/"><span>Read the docs</span></a>
     </div>
   </section>
 
   <footer class="foot">
     <div class="foot__word js-foot" aria-hidden="true">EXORA</div>
     <div class="foot__row">
-      <span>Exora UI Library</span>
-      <span><a href="docs/">Docs</a> · <a href="https://www.youtube.com/watch?v=LTv8Sg9mhvE" target="_blank" rel="noopener">YouTube</a> · <a class="js-buy" href="#price">Discord</a></span>
+      <span>© Exora UI Library</span>
+      <nav aria-label="Footer"><a href="#demo">Try it</a><a href="docs/">Docs</a><a href="docs/api/">API</a><a href="https://www.youtube.com/watch?v=LTv8Sg9mhvE" target="_blank" rel="noopener">YouTube</a><a class="js-buy" href="#price">Discord</a></nav>
     </div>
   </footer>
 
@@ -230,12 +242,11 @@ Window:<span class="f">SetPinned</span>(<span class="k">true</span>) <span class
 </div>
 </div>
 
-<script src="assets/vendor/gsap.min.js?v=b2cff38588"></script>
-<script src="assets/vendor/ScrollTrigger.min.js?v=c07f287653"></script>
-<script src="assets/vendor/ScrollSmoother.min.js?v=43969538fc"></script>
-<script src="assets/vendor/SplitText.min.js?v=ac0878d9c0"></script>
-<script src="assets/demo/states.js?v=c93da1c897"></script>
-<script src="assets/js/demo.js?v=b438585ec8"></script>
-<script src="assets/js/site.js?v=915b4a7710"></script>
+<script src="assets/vendor/gsap.min.js?v=a16e5d1f4e"></script>
+<script src="assets/vendor/ScrollTrigger.min.js?v=e5a2fdb98a"></script>
+<script src="assets/vendor/ScrollSmoother.min.js?v=4867d4254f"></script>
+<script src="assets/vendor/SplitText.min.js?v=b77398eec2"></script>
+<script src="assets/js/demo.js?v=c1693a7d0f"></script>
+<script src="assets/js/site.js?v=92cd89c6b7"></script>
 </body>
 </html>

@@ -1,13 +1,47 @@
 // Exora live demo.
-// Every piece of the menu was rendered from the real library (InFamous.lua + example.lua) and saved as HTML in
+// Every piece of the menu was rendered from the real library (the library + its example script) and saved as HTML in
 // assets/demo/states.js: the window, the sections of every tab, and the header / page bar / tab bar in every
 // zone they can dock to. This file puts the pieces together and wires up the input, using the same layout rules
 // as the library (Window:_Compute, Window:_NearestZone). The library's source never ships to the browser.
 (() => {
   "use strict";
-  const D = window.EXORA_DEMO;
   const root = document.querySelector(".js-demo");
-  if (!D || !root) return;
+  if (!root) return;
+  const stageBox = root.querySelector(".js-demo-stage");
+
+  // states.js is ~1 MB: only fetch it when the demo is close to the screen (or opened straight via #demo)
+  let started = false;
+  function load() {
+    if (started) return;
+    started = true;
+    if (window.EXORA_DEMO) { start(); return; }
+    const s = document.createElement("script");
+    s.src = stageBox.dataset.src || "assets/demo/states.js";
+    s.onload = start;
+    s.onerror = () => fail();
+    document.head.appendChild(s);
+  }
+  function start() {
+    try { boot(); } catch (err) { fail(err); return; }
+    stageBox.classList.remove("is-waiting");
+    if (window.ScrollTrigger) ScrollTrigger.refresh();
+  }
+  function fail(err) {
+    if (err) console.error("[Exora] demo failed:", err);
+    stageBox.classList.remove("is-waiting");
+    stageBox.innerHTML = '<p class="demo__error">The live demo did not load. <a href="">Reload the page</a> or watch the <a href="https://www.youtube.com/watch?v=LTv8Sg9mhvE" target="_blank" rel="noopener">showcase video</a>.</p>';
+    if (window.ScrollTrigger) ScrollTrigger.refresh();
+  }
+  if (location.hash === "#demo" || !("IntersectionObserver" in window)) load();
+  else {
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); load(); } }, { rootMargin: "1200px 0px" });
+    io.observe(root);
+  }
+  addEventListener("hashchange", () => { if (location.hash === "#demo") load(); });
+
+  function boot() {
+  const D = window.EXORA_DEMO;
+  if (!D) throw new Error("states.js loaded but EXORA_DEMO is missing");
   const MENU = {"window":{"Subtitle":"internal","Title":"Exora"},"pages":[{"tabs":[{"sections":[{"rows":[{"Default":true,"kind":"Toggle","inline":[{"Default":true,"kind":"Toggle","Title":"Extra check"},{"kind":"Toggle","Title":"Safe mode"},{"Default":45,"kind":"Slider","Suffix":"%","Paren":false,"Title":"Amount"},{"Options":["Default","Legit","Strict"],"kind":"Dropdown","Default":"Default","Title":"Profile"}],"Flag":"recoil","Title":"Enable recoil"},{"Default":true,"kind":"Toggle","Flag":"return","Title":"Return crosshair"},{"Default":100,"kind":"Slider","Suffix":"%","Flag":"sens","Title":"Sensitivity"},{"Default":70,"kind":"Slider","Suffix":"%","Title":"X-Axis"},{"Default":50,"kind":"Slider","Suffix":"%","Title":"Y-Axis"}],"Side":"Left","Title":"Recoil core"},{"rows":[{"Default":true,"kind":"Toggle","Title":"Target prediction"},{"Default":true,"kind":"Toggle","Title":"Visible targets only"},{"Default":72,"kind":"Slider","Suffix":" deg","Max":180,"Min":1,"Paren":false,"Title":"Target field of view"},{"Options":["Lowest health","Closest","Crosshair","Highest threat"],"kind":"Dropdown","Default":"Lowest health","Title":"Target priority"}],"Side":"Left","Title":"Target acquisition"},{"rows":[{"Options":["Automatic","Rifles","SMGs","Pistols"],"kind":"Dropdown","Default":"Automatic","Title":"Weapon class"},{"Default":6,"kind":"Slider","Max":20,"Min":0,"Title":"Smoothing"},{"Default":true,"kind":"Toggle","Title":"Adaptive curve"}],"Side":"Left","Title":"Compensation profile"},{"rows":[{"Default":true,"kind":"Toggle","inline":[{"Default":true,"kind":"Toggle","Title":"Extra check"},{"kind":"Toggle","Title":"Safe mode"},{"Default":45,"kind":"Slider","Suffix":"%","Paren":false,"Title":"Amount"},{"Options":["Default","Legit","Strict"],"kind":"Dropdown","Default":"Default","Title":"Profile"}],"Title":"Enable trigger"},{"Default":0.8,"kind":"Slider","Suffix":" ms","Max":5,"Min":0,"Increment":0.1,"Title":"Delay before firing"},{"kind":"Toggle","Title":"Disable while flashed"},{"Default":true,"kind":"Toggle","Title":"Disable through smoke"}],"Side":"Right","Title":"Trigger discipline"},{"rows":[{"Default":true,"kind":"Toggle","Title":"Auto switch"},{"Default":true,"kind":"Toggle","Title":"Limb priority"},{"Options":["Tap fire","Burst fire","Controlled"],"kind":"Dropdown","Default":"Tap fire","Title":"Trigger mode"}],"Side":"Right","Title":"Shot calibration"},{"rows":[{"Default":true,"kind":"Toggle","Title":"Filter occluded targets"},{"kind":"Toggle","Title":"Prefire corners"},{"kind":"Toggle","Title":"Only spotted targets"}],"Side":"Right","Title":"Protection rules"}],"Title":"General","Short":"General"},{"sections":[{"rows":[{"Default":true,"kind":"Toggle","Title":"Raw input"},{"kind":"Toggle","Title":"Mouse acceleration"},{"Default":4,"kind":"Slider","Suffix":" ms","Max":50,"Min":0,"Title":"Input delay"}],"Side":"Left","Title":"Input"},{"rows":[{"Default":true,"kind":"Toggle","Title":"Hit sound"},{"Default":true,"kind":"Toggle","Title":"Hit markers"},{"Options":["Cross","Dot","Ring"],"kind":"Dropdown","Default":"Cross","Title":"Marker style"}],"Side":"Right","Title":"Feedback"}],"Title":"Miscellaneous","Short":"Misc"}],"Icon":"aimbot","Title":"Aimbot"},{"tabs":[{"Title":"Overview","sections":[{"rows":[{"Default":true,"kind":"Toggle","inline":[{"Default":true,"kind":"Toggle","Title":"Extra check"},{"kind":"Toggle","Title":"Safe mode"},{"Default":45,"kind":"Slider","Suffix":"%","Paren":false,"Title":"Amount"},{"Options":["Default","Legit","Strict"],"kind":"Dropdown","Default":"Default","Title":"Profile"}],"Title":"Player boxes"},{"Default":true,"kind":"Toggle","Title":"Player names"},{"Default":true,"kind":"Toggle","Title":"Health bar"},{"Default":true,"kind":"Toggle","Title":"Armor bar"}],"Side":"Left","Title":"Player overlay"},{"rows":[{"kind":"Toggle","Title":"Health number"},{"Default":true,"kind":"Toggle","Title":"Distance labels"},{"Default":{"r":255,"g":96,"b":40},"kind":"ColorPicker","Title":"Box color"}],"Side":"Left","Title":"Player details"},{"rows":[{"Default":true,"kind":"Toggle","Title":"Skeleton"},{"Default":true,"kind":"Toggle","Title":"Head tracker"},{"Default":true,"kind":"Toggle","Title":"Tracers"},{"Default":true,"kind":"Toggle","Title":"Visible only glow"}],"Side":"Right","Title":"Player filters"},{"rows":[{"Default":true,"kind":"Toggle","Title":"Draw teammates"},{"kind":"Toggle","Title":"Only spotted targets"}],"Side":"Right","Title":"Player routing"}]},{"Title":"Options","sections":[{"rows":[{"Default":400,"kind":"Slider","Suffix":" m","Max":1000,"Min":50,"Paren":false,"Title":"Max distance"},{"Options":["Corners","Full","3D"],"kind":"Dropdown","Default":"Corners","Title":"Box style"}],"Side":"Left","Title":"Rendering"},{"rows":[{"Default":12,"kind":"Slider","Max":18,"Min":8,"Title":"Font size"},{"Default":true,"kind":"Toggle","Title":"Outline text"}],"Side":"Right","Title":"Text"}]}],"Icon":"players","Title":"Players"},{"tabs":[{"Title":"Overview","sections":[{"rows":[{"Default":true,"kind":"Toggle","Title":"Bomb marker"},{"Default":true,"kind":"Toggle","Title":"Bomb window"},{"Default":true,"kind":"Toggle","Title":"Bomb timer"},{"Default":true,"kind":"Toggle","Title":"Radar"}],"Side":"Left","Title":"World overlay"},{"rows":[{"Default":true,"kind":"Toggle","Title":"World items"},{"Default":true,"kind":"Toggle","Title":"World exits"},{"Default":250,"kind":"Slider","Suffix":" m","Max":500,"Min":0,"Paren":false,"Title":"Item distance"},{"Default":true,"kind":"Toggle","Title":"Dropped weapons"}],"Side":"Left","Title":"Item overlay"},{"rows":[{"Options":["Default","Competitive","Casual"],"kind":"Dropdown","Default":"Default","Title":"World profile"}],"Side":"Left","Title":"World profile"},{"rows":[{"Default":true,"kind":"Toggle","Title":"Spectator list"},{"kind":"Toggle","Title":"Detailed spectators"},{"Default":true,"kind":"Toggle","Title":"Self only spectators"},{"kind":"Toggle","Title":"Velocity graph"}],"Side":"Right","Title":"World filters"},{"rows":[{"Default":true,"kind":"Toggle","Title":"Objective pulse"},{"Default":true,"kind":"Toggle","Title":"Dropped weapons"},{"Default":true,"kind":"Toggle","Title":"Bomb window"},{"Default":450,"kind":"Slider","Suffix":" m","Max":1000,"Min":0,"Paren":false,"Title":"Glow distance"}],"Side":"Right","Title":"Objective layer"},{"rows":[{"kind":"Toggle","Title":"No-rotate radar"},{"Default":true,"kind":"Toggle","Title":"Capture pings"}],"Side":"Right","Title":"World sync"}]},{"Title":"Options","sections":[{"rows":[{"kind":"Toggle","Title":"Fullbright"},{"Default":1,"kind":"Slider","Max":3,"Min":0,"Increment":0.1,"Title":"Brightness"},{"Default":{"r":120,"g":130,"b":150},"kind":"ColorPicker","Title":"Ambient"}],"Side":"Left","Title":"Lighting"}]}],"Icon":"world","Title":"World"},{"tabs":[{"Title":"Overview","sections":[{"rows":[{"Default":true,"kind":"Toggle","Title":"Watermark"},{"kind":"Toggle","Title":"Stream proof"},{"Default":true,"kind":"Toggle","Title":"VSync"},{"Default":true,"kind":"Toggle","Title":"Free CPU"}],"Side":"Left","Title":"Interface"},{"rows":[{"Default":448,"kind":"Slider","Min":400,"Max":1000,"Paren":false,"Increment":1,"Title":"Menu width"},{"Default":359,"kind":"Slider","Min":300,"Max":760,"Paren":false,"Increment":1,"Title":"Menu height"},{"Default":100,"kind":"Slider","Suffix":"%","Max":100,"Min":20,"Paren":false,"Title":"Menu opacity"},{"Options":["Dark","Light"],"kind":"Dropdown","Default":"Dark","Title":"Theme profile"},{"Default":true,"kind":"Toggle","Title":"Pinned menu follows you"},{"Default":true,"kind":"Toggle","Title":"Pinned menu levitates"},{"Default":true,"kind":"Toggle","Title":"Show pin bar"},{"Default":false,"kind":"Toggle","Title":"Snap pinned menu to surfaces"}],"Side":"Left","Title":"Menu style"},{"rows":[{"kind":"Toggle","Title":"No-rotate radar"},{"Default":true,"kind":"Toggle","Title":"Name flag"},{"kind":"Toggle","Title":"Weapon flag"},{"kind":"Toggle","Title":"Ammo flag"}],"Side":"Right","Title":"Perspective"},{"rows":[{"Default":true,"kind":"Toggle","Title":"Capture alerts"},{"Default":true,"kind":"Toggle","Title":"Clickthrough idle"}],"Side":"Right","Title":"Runtime"}]},{"Title":"Options","sections":[{"rows":[{"Options":["Top","TopOut","Right","RightOut"],"kind":"Dropdown","Default":"Top","Title":"Header"},{"Options":["LeftOut","Left","RightOut","Bottom","TopOut"],"kind":"Dropdown","Default":"LeftOut","Title":"Navigation"},{"Options":["Top","TopOut","Bottom","Left","RightOut"],"kind":"Dropdown","Default":"Top","Title":"Tabs"}],"Side":"Left","Title":"Layout"},{"rows":[{"kind":"Button","Title":"Ember"},{"kind":"Button","Title":"Violet"},{"kind":"Button","Title":"Ice"}],"Side":"Right","Title":"Accent"}]}],"Icon":"settings","Title":"Settings"},{"tabs":[{"Title":"Overview","sections":[{"rows":[{"Default":true,"kind":"Toggle","Title":"Ready status"},{"Default":true,"kind":"Toggle","Title":"Invite notifications"},{"Default":true,"kind":"Toggle","Title":"Private party"},{"Default":true,"kind":"Toggle","Title":"Queue presence"}],"Side":"Left","Title":"Lobby status"},{"rows":[{"Options":["Auto","Europe","North America","Asia"],"kind":"Dropdown","Default":"Auto","Title":"Queue region"},{"Default":1,"kind":"Slider","Suffix":" s","Min":0,"Max":5,"Paren":false,"Increment":0.1,"Title":"Accept delay"}],"Side":"Left","Title":"Queue setup"},{"rows":[{"Default":true,"kind":"Toggle","Title":"Auto ready"},{"Default":true,"kind":"Toggle","Title":"Party notifications"},{"Options":["Default","Ranked","Casual"],"kind":"Dropdown","Default":"Default","Title":"Lobby profile"},{"Default":true,"kind":"Toggle","Title":"Party sync"}],"Side":"Right","Title":"Matchmaking"},{"rows":[{"Default":true,"kind":"Toggle","Title":"Load on launch"},{"Default":true,"kind":"Toggle","Title":"Queue banner"}],"Side":"Right","Title":"Session automation"}]},{"Title":"Options","sections":[{"rows":[{"Default":5,"kind":"Slider","Max":5,"Min":1,"Title":"Party size"},{"Default":true,"kind":"Toggle","Title":"Friends only"}],"Side":"Left","Title":"Party"}]}],"Icon":"lobby","Title":"Lobby"},{"tabs":[{"Title":"Configs","sections":[{"rows":[{"Options":["default","legit","rage"],"kind":"Dropdown","Default":"default","Title":"Profile"},{"kind":"Button","Title":"Save"},{"kind":"Button","Title":"Load"}],"Side":"Left","Title":"Profiles"},{"rows":[{"kind":"Label","Title":"Drag the logo, the navigation or the tabs to dock them anywhere"},{"kind":"Label","Title":"Keyboard icon: record a combo and drop it on a toggle"},{"kind":"Label","Title":"Drag a binding onto the bin to remove it"}],"Side":"Right","Title":"Hints"}]}],"Icon":"config","Title":"Config"}]};   // element settings (min, max, suffix...) from example.lua
   const S = D.meta.s, UW = D.meta.W, UH = D.meta.H;   // px per unit, window size in units
 
@@ -259,8 +293,8 @@
       vals.set(id, v); paintSlider(row, v); print(rec.Flag || rec.Title, v);
     };
     at(e);
-    const mv = ev => at(ev), up = () => { row.classList.remove("dx-drag"); removeEventListener("pointermove", mv); removeEventListener("pointerup", up); };
-    addEventListener("pointermove", mv); addEventListener("pointerup", up);
+    const mv = ev => at(ev), up = () => { row.classList.remove("dx-drag"); removeEventListener("pointermove", mv); removeEventListener("pointerup", up); removeEventListener("pointercancel", up); };
+    addEventListener("pointermove", mv); addEventListener("pointerup", up); addEventListener("pointercancel", up);
   }
   const fieldText = row => q(row, "FieldText").querySelector("span");
   function applyValue(row) {
@@ -347,8 +381,8 @@
     };
     const drag = (target, fn) => target.addEventListener("pointerdown", e => {
       e.stopPropagation(); e.preventDefault(); fn(e);
-      const mv = ev => fn(ev), up = () => { removeEventListener("pointermove", mv); removeEventListener("pointerup", up); };
-      addEventListener("pointermove", mv); addEventListener("pointerup", up);
+      const mv = ev => fn(ev), up = () => { removeEventListener("pointermove", mv); removeEventListener("pointerup", up); removeEventListener("pointercancel", up); };
+      addEventListener("pointermove", mv); addEventListener("pointerup", up); addEventListener("pointercancel", up);
     });
     drag(sv, e => { const r = sv.getBoundingClientRect(); s = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)); v = 1 - Math.max(0, Math.min(1, (e.clientY - r.top) / r.height)); draw(true); });
     drag(hue, e => { const r = hue.getBoundingClientRect(); h = Math.max(0, Math.min(0.999, (e.clientX - r.left) / r.width)); draw(true); });
@@ -377,7 +411,9 @@
     const sx = e.clientX, sy = e.clientY;
     let dragging = false, cand = st.Z[name], grab, size;
     const b = blocks[name];
+    const pid = e.pointerId;
     const mv = ev => {
+      if (ev.pointerId !== pid) return;
       if (!dragging) {
         if (Math.hypot(ev.clientX - sx, ev.clientY - sy) < 6) return;
         dragging = true; closePops();
@@ -405,17 +441,19 @@
       }
       b.style.left = (p.x - grab.x) * S + "px"; b.style.top = (p.y - grab.y) * S + "px";
     };
-    const up = () => {
-      removeEventListener("pointermove", mv); removeEventListener("pointerup", up);
+    const up = ev => {
+      if (ev.pointerId !== pid) return;
+      removeEventListener("pointermove", mv); removeEventListener("pointerup", up); removeEventListener("pointercancel", up);
       if (!dragging) return;
       b.classList.remove("dx-dragging"); rig.classList.remove("dx-docking");
       ghost.classList.remove("is-on");
       st.justDragged = true; setTimeout(() => (st.justDragged = false), 60);
+      if (ev.type === "pointercancel") cand = st.Z[name];   // gesture was taken away: snap back, don't dock
       if (cand !== st.Z[name]) print(`SetZone("${name}")`, cand);
       st.Z = { ...st.Z, [name]: cand };
       layout(st.Z, { force: true });
     };
-    addEventListener("pointermove", mv); addEventListener("pointerup", up);
+    addEventListener("pointermove", mv); addEventListener("pointerup", up); addEventListener("pointercancel", up);
   }
   function showGhost(r) {
     ghost.classList.add("is-on");
@@ -439,8 +477,8 @@
       e.preventDefault();
       const at = ev => { const r = sl.getBoundingClientRect(); setGlow(Math.max(0, Math.min(1, (ev.clientX - r.left) / r.width)), true); };
       at(e);
-      const mv = ev => at(ev), up = () => { print("glow", +st.glow.toFixed(2)); removeEventListener("pointermove", mv); removeEventListener("pointerup", up); };
-      addEventListener("pointermove", mv); addEventListener("pointerup", up);
+      const mv = ev => at(ev), up = () => { print("glow", +st.glow.toFixed(2)); removeEventListener("pointermove", mv); removeEventListener("pointerup", up); removeEventListener("pointercancel", up); };
+      addEventListener("pointermove", mv); addEventListener("pointerup", up); addEventListener("pointercancel", up);
       return;
     }
     // move the whole menu from empty space in the window or the header bar (not sections or controls)
@@ -457,8 +495,8 @@
       st.move.y = Math.max(-140, Math.min(140, oy + (ev.clientY - sy) / st.scale));
       frame(st.Z);
     };
-    const up = () => { rig.classList.remove("dx-moving"); removeEventListener("pointermove", mv); removeEventListener("pointerup", up); };
-    addEventListener("pointermove", mv); addEventListener("pointerup", up);
+    const up = () => { rig.classList.remove("dx-moving"); removeEventListener("pointermove", mv); removeEventListener("pointerup", up); removeEventListener("pointercancel", up); };
+    addEventListener("pointermove", mv); addEventListener("pointerup", up); addEventListener("pointercancel", up);
   });
   document.addEventListener("pointerdown", e => { if (st.open && !rig.contains(e.target)) closePops(); });
 
@@ -514,4 +552,5 @@
   setAccent(); markPreset(); markTheme();
   renderAll(false);
   print("loaded", "v1.14.4");
+  }
 })();

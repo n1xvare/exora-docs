@@ -8,7 +8,8 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const touch = matchMedia("(hover: none), (pointer: coarse)").matches;
-  const hasGsap = typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined";
+  // every plugin the motion path uses must be there, or one missing file would leave the preloader up forever
+  const hasGsap = ["gsap", "ScrollTrigger", "ScrollSmoother", "SplitText"].every(n => typeof window[n] !== "undefined");
 
   $$(".js-buy").forEach(a => {
     if (DISCORD_URL !== "#price") { a.href = DISCORD_URL; a.target = "_blank"; a.rel = "noopener"; }
@@ -17,7 +18,11 @@
   // video: YouTube only loads when clicked
   const vid = $(".js-video");
   if (vid) vid.addEventListener("click", () => {
-    vid.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${vid.dataset.id}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Exora showcase"></iframe>`;
+    // an iframe can't live inside a <button>: swap the button for a plain box with the player
+    const box = document.createElement("div");
+    box.className = "video__frame is-playing";
+    box.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${vid.dataset.id}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="Exora showcase"></iframe>`;
+    vid.replaceWith(box);
   }, { once: true });
 
   // ---------- 3D footage frames ----------
@@ -62,17 +67,22 @@
     for (let k = 0; k < 4; k++) next();   // 4 downloads at a time
   }
 
-  // no GSAP or reduced motion: plain page, everything visible
-  if (!hasGsap || reduced) {
-    $(".loader").remove();
+  // plain page, everything visible: used without GSAP, with reduced motion, and if the motion setup throws
+  let plainDone = false;
+  function plain() {
+    if (plainDone) return; plainDone = true;
+    clearTimeout(window.__exoraLoaderGuard);
+    const l = $(".loader"); if (l) l.remove();
     document.body.classList.remove("is-loading");
+    document.documentElement.classList.remove("js-motion");
     loadFrames();
     fitCanvas();
     addEventListener("resize", fitCanvas);
-    return;
   }
+  if (!hasGsap || reduced) { plain(); return; }
 
   document.documentElement.classList.add("js-motion");
+  try {
   gsap.registerPlugin(ScrollTrigger, ScrollSmoother, SplitText);
   ScrollTrigger.config({ ignoreMobileResize: true });
 
@@ -87,6 +97,9 @@
     if (!t) return;
     e.preventDefault();
     if (smoother) smoother.scrollTo(t, true, "top 60px"); else t.scrollIntoView({ behavior: "smooth" });
+    if (!t.hasAttribute("tabindex")) t.setAttribute("tabindex", "-1");
+    t.focus({ preventScroll: true });   // next Tab continues from the section, not from the link
+    if (id !== "#top") history.replaceState(null, "", id); else history.replaceState(null, "", location.pathname);
   }));
 
   // ---------- preloader ----------
@@ -113,10 +126,14 @@
     .to(".js-fade", { opacity: 1, y: 0, duration: 1, stagger: 0.08, ease: "power3.out" }, "-=0.9")
     .to(".js-screen", { yPercent: 0, duration: 1.4, ease: "expo.out" }, "-=1.1")
     .add(() => {
-      $(".loader").remove();
+      clearTimeout(window.__exoraLoaderGuard);
+      const l = $(".loader"); if (l) l.remove();
       document.body.classList.remove("is-loading");
       if (smoother) smoother.paused(false);
       ScrollTrigger.refresh();
+      // opened with a hash (docs "Try it" -> /#demo): go there once the layout is measured
+      const target = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+      if (target) requestAnimationFrame(() => { if (smoother) smoother.scrollTo(target, true, "top 60px"); else target.scrollIntoView({ behavior: "smooth" }); });
     });
 
   gsap.to(".loader__word span", { yPercent: 0, duration: 0.9, stagger: 0.05, ease: "expo.out" });
@@ -243,4 +260,11 @@
   let pending = 0;
   $$("img").forEach(img => { if (!img.complete) { pending++; img.addEventListener("load", () => { if (--pending === 0) ScrollTrigger.refresh(); }, { once: true }); } });
   addEventListener("load", () => ScrollTrigger.refresh());
+  } catch (err) {
+    // something in the motion setup failed: drop all of it and show the page as-is
+    console.error("[Exora] motion disabled:", err);
+    try { ScrollTrigger.getAll().forEach(t => t.kill(true)); if (ScrollSmoother.get()) ScrollSmoother.get().kill(); } catch (_) {}
+    try { gsap.killTweensOf("*"); gsap.set(".js-hero-title .char, .js-fade, .js-screen, .js-up, .loader__word span, .js-track, .js-step", { clearProps: "all" }); } catch (_) {}
+    plain();
+  }
 })();

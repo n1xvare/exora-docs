@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../assets/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -31,10 +31,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -1192,11 +1192,11 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.tracking", "navigation.sections", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.tracking", "navigation.sections", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
   
-      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   <script>
@@ -1206,10 +1206,42 @@
       if (!inner || inner.querySelector(".ex-cta")) return;
       var box = document.createElement("div");
       box.className = "ex-cta";
-      box.innerHTML = '<a class="ex-link" href="https://n1xvare.github.io/exora-docs/">Home</a>' +
-        '<a class="ex-link" href="https://n1xvare.github.io/exora-docs/#demo">Try it</a>' +
+      var home = "https://n1xvare.github.io/exora-docs/";
+      box.innerHTML = '<a class="ex-link" href="' + home + '">Home</a>' +
+        '<a class="ex-link" href="' + home + '#demo">Try it</a>' +
         '<a class="ex-btn" href="https://discord.gg/pjS3n9xehq" target="_blank" rel="noopener"><span>Buy · $10</span></a>';
       inner.appendChild(box);
+    })();
+
+    // page effects; document$ re-runs this after every instant-navigation page swap
+    (function () {
+      var reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!reduced && "IntersectionObserver" in window) document.documentElement.classList.add("js-reveal");
+      var io = null;
+      function setup() {
+        // reveal cards, steps and screenshots as they scroll in (text itself is never animated)
+        if (io) io.disconnect();
+        if (document.documentElement.classList.contains("js-reveal")) {
+          io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } });
+          }, { rootMargin: "0px 0px -8% 0px" });
+          document.querySelectorAll(".ex-reveal, .md-typeset img.shot").forEach(function (el, i) {
+            if (el.classList.contains("ex-reveal")) el.style.setProperty("--d", (i % 3) * 0.08 + "s");
+            io.observe(el);
+          });
+        }
+        // home page: preview the menu in dark / light without touching the docs' own theme
+        var screen = document.querySelector(".ex-screen"), code = document.querySelector(".ex-switch__code");
+        document.querySelectorAll(".ex-switch button").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var t = b.getAttribute("data-shot");
+            screen.setAttribute("data-theme", t);
+            document.querySelectorAll(".ex-switch button").forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); });
+            if (code) code.textContent = 'Exora:SetTheme("' + (t === "light" ? "Light" : "Dark") + '")';
+          });
+        });
+      }
+      if (window.document$ && document$.subscribe) document$.subscribe(setup); else setup();
     })();
   </script>
 
