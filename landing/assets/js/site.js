@@ -103,7 +103,7 @@
     heroImg.complete ? Promise.resolve() : new Promise(r => { heroImg.onload = heroImg.onerror = r; }),
     new Promise(r => setTimeout(r, 1100)),
   ]);
-  const safety = new Promise(r => setTimeout(r, 4000));   // never hold the page longer than this
+  const safety = new Promise(r => setTimeout(r, 2500));   // never hold the page longer than this
 
   const intro = gsap.timeline({ paused: true });
   intro
