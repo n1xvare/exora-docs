@@ -2,7 +2,7 @@
 (() => {
   "use strict";
   // Discord invite for every "Buy" button. Leave as "#price" until there is one.
-  const DISCORD_URL = "#price";
+  const DISCORD_URL = "https://discord.gg/pjS3n9xehq";
 
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];

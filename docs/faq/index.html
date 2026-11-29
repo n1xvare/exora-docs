@@ -46,8 +46,8 @@
         
         
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
-        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter+Tight:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter Tight";--md-code-font:"JetBrains Mono"}</style>
       
     
     
@@ -980,6 +980,33 @@
   
 
     
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://discord.gg/pjS3n9xehq" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Buy · $10
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
   </ul>
 </nav>
                   </div>
@@ -1031,7 +1058,7 @@ In <code>InFamous/&lt;name&gt;.json</code> in the executor's workspace folder.</
 There's no font option. The layout is measured for the built-in font.</p>
 <p><strong>Does it work on mobile?</strong>
 Taps and dragging work with touch. There's no on-screen button to open and close the menu, so on a phone you need another way to call <code>Window:Toggle()</code>.</p>
-<p>Something not covered here? Open a ticket on our Discord.</p>
+<p>Something not covered here? Open a ticket on our <a href="https://discord.gg/pjS3n9xehq">Discord</a>.</p>
 
 
 
@@ -1118,8 +1145,23 @@ Taps and dragging work with touch. There's no on-screen button to open and close
       <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.tracking", "navigation.sections", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
+  
       <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
       
     
+  <script>
+    // header actions, same as on the landing page
+    (function () {
+      var inner = document.querySelector(".md-header__inner");
+      if (!inner || inner.querySelector(".ex-cta")) return;
+      var box = document.createElement("div");
+      box.className = "ex-cta";
+      box.innerHTML = '<a class="ex-link" href="https://n1xvare.github.io/exora-docs/">Home</a>' +
+        '<a class="ex-link" href="https://n1xvare.github.io/exora-docs/#demo">Try it</a>' +
+        '<a class="ex-btn" href="https://discord.gg/pjS3n9xehq" target="_blank" rel="noopener"><span>Buy · $10</span></a>';
+      inner.appendChild(box);
+    })();
+  </script>
+
   </body>
 </html>
