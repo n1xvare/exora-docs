@@ -17,7 +17,7 @@ def stamp(m):
     f = root / url
     h = hashlib.sha1(f.read_bytes()).hexdigest()[:10] if f.exists() else "0"
     return f'{m.group(1)}"{url}?v={h}"'
-s = re.sub(r'(href=|src=)"(assets/(?:css|js|vendor)/[^"?]+)"', stamp, s)
+s = re.sub(r'(href=|src=)"(assets/(?:css|js|vendor|demo)/[^"?]+)"', stamp, s)
 html.write_text(s)
 PY
 touch build/.nojekyll

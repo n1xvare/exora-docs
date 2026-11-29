@@ -149,9 +149,10 @@
     rotateX: 0, scale: 1, ease: "none",
     scrollTrigger: { trigger: ".hero__stage", start: "top 85%", end: "top 12%", scrub: true },
   });
-  gsap.to(heroTitle.chars, {
-    yPercent: i => -30 - i * 14, ease: "none",
-    scrollTrigger: { trigger: ".js-hero", start: "top top", end: "45% top", scrub: true },
+  // the whole top block (title, text, button) drifts up and fades as one piece, so nothing overlaps
+  gsap.to(".hero__top", {
+    yPercent: -18, opacity: 0, ease: "none",
+    scrollTrigger: { trigger: ".js-hero", start: "top top", end: "60% top", scrub: true },
   });
 
   // ---------- marquee: endless loop that speeds up with scroll ----------
@@ -237,19 +238,6 @@
 
   // ---------- footer word ----------
   gsap.from(".js-foot", { yPercent: 35, opacity: 0.3, ease: "none", scrollTrigger: { trigger: ".foot", start: "top bottom", end: "bottom bottom", scrub: true } });
-
-  // ---------- cursor ----------
-  const cur = $(".cursor");
-  if (cur && !touch) {
-    const xTo = gsap.quickTo(cur, "x", { duration: 0.35, ease: "power3" });
-    const yTo = gsap.quickTo(cur, "y", { duration: 0.35, ease: "power3" });
-    addEventListener("mousemove", e => { xTo(e.clientX); yTo(e.clientY); gsap.to(cur, { opacity: 1, duration: 0.3, overwrite: "auto" }); });
-    document.addEventListener("mouseleave", () => gsap.to(cur, { opacity: 0, duration: 0.3 }));
-    $$("a, button").forEach(el => {
-      el.addEventListener("mouseenter", () => gsap.to(cur, { scale: 3.5, duration: 0.35 }));
-      el.addEventListener("mouseleave", () => gsap.to(cur, { scale: 1, duration: 0.35 }));
-    });
-  }
 
   // images that finish loading can change the layout: measure again once they're all in
   let pending = 0;
