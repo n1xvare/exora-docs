@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exora — UI library for Roblox</title>
+<meta name="description" content="Exora is a black-and-white menu library for Roblox scripts. Pages, tabs, toggles, themes, hotkeys, configs and a 3D mode that puts the menu into the game world.">
+<meta property="og:title" content="Exora — UI library for Roblox">
+<meta property="og:description" content="A black-and-white menu library for Roblox scripts, with a 3D mode that puts the menu into the game world.">
+<meta property="og:image" content="https://n1xvare.github.io/exora-docs/assets/img/og.jpg">
+<meta name="theme-color" content="#060607">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body class="is-loading">
+
+<!-- preloader -->
+<div class="loader" aria-hidden="true">
+  <div class="loader__logo"><img src="assets/img/logo.png" alt=""></div>
+  <div class="loader__word"><span>E</span><span>X</span><span>O</span><span>R</span><span>A</span></div>
+  <div class="loader__count"><span class="js-count">000</span></div>
+  <div class="loader__bar"><i></i></div>
+</div>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"><i></i></div>
+
+<header class="nav">
+  <a class="nav__brand" href="#top"><img src="assets/img/logo.png" alt=""> Exora</a>
+  <nav class="nav__links">
+    <a href="#features">Features</a>
+    <a href="#world">3D mode</a>
+    <a href="docs/">Docs</a>
+    <a href="#price">Pricing</a>
+  </nav>
+  <a class="btn btn--small js-buy magnetic" href="#price"><span>Buy · $10</span></a>
+</header>
+
+<main id="top">
+
+  <!-- hero: the screenshot straightens up as you scroll -->
+  <section class="hero" data-scrub>
+    <div class="hero__sticky">
+      <div class="hero__glow"></div>
+      <p class="hero__kicker reveal-line"><span>UI library for Roblox · written in Luau</span></p>
+      <h1 class="hero__title" aria-label="Exora">
+        <span class="split">E</span><span class="split">X</span><span class="split">O</span><span class="split">R</span><span class="split">A</span>
+      </h1>
+      <div class="hero__stage">
+        <div class="screen js-hero-screen">
+          <img src="assets/img/settings.jpg" alt="Exora menu running in Roblox" width="1332" height="844">
+          <div class="screen__shine"></div>
+        </div>
+      </div>
+      <div class="hero__foot">
+        <p class="reveal-line"><span>A black-and-white menu for your scripts.</span></p>
+        <p class="reveal-line"><span>Scroll</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- marquee -->
+  <section class="marquee" aria-label="What's inside">
+    <div class="marquee__track js-marquee">
+      <span>Toggles</span><b>✦</b><span>Sliders</span><b>✦</b><span>Dropdowns</span><b>✦</b><span>Color pickers</span><b>✦</b><span>Hotkeys</span><b>✦</b><span>Configs</span><b>✦</b><span>3D pin</span><b>✦</b>
+      <span>Toggles</span><b>✦</b><span>Sliders</span><b>✦</b><span>Dropdowns</span><b>✦</b><span>Color pickers</span><b>✦</b><span>Hotkeys</span><b>✦</b><span>Configs</span><b>✦</b><span>3D pin</span><b>✦</b>
+    </div>
+  </section>
+
+  <!-- statement: words light up while scrolling -->
+  <section class="statement" data-scrub>
+    <div class="statement__sticky">
+      <p class="statement__label">( 01 ) The idea</p>
+      <p class="statement__text js-words">You write the features. Exora takes care of the menu: layout, animation, themes, hotkeys and configs. One file, one loadstring, and it looks the same in every game.</p>
+    </div>
+  </section>
+
+  <!-- features: horizontal track pinned to the screen -->
+  <section class="features" id="features" data-scrub>
+    <div class="features__sticky">
+      <div class="features__head">
+        <p class="statement__label">( 02 ) Inside</p>
+        <p class="features__progress"><span class="js-feat-num">01</span> / 05</p>
+      </div>
+      <div class="features__track js-track">
+        <article class="card">
+          <div class="card__meta"><span>01</span><h3>Every control you need</h3><p>Toggles, sliders, single and multi dropdowns, color pickers, buttons and labels. A toggle can open its own small settings menu from a gear icon.</p></div>
+          <div class="card__img"><img src="assets/img/picker.jpg" alt="Color picker in the Exora menu" loading="lazy"></div>
+        </article>
+        <article class="card">
+          <div class="card__meta"><span>02</span><h3>Themes that change live</h3><p>Dark and light, two accent colors, glow and window opacity. Everything animates to the new look while the menu stays open.</p></div>
+          <div class="card__img"><img src="assets/img/light.jpg" alt="Exora light theme" loading="lazy"></div>
+        </article>
+        <article class="card">
+          <div class="card__meta"><span>03</span><h3>Hotkeys by drag and drop</h3><p>Record a combo like A+S+D, drop it on any toggle, and that combo switches it. Drag it onto the bin to remove it.</p></div>
+          <div class="card__img"><img src="assets/img/hotkeys.jpg" alt="Hotkey manager" loading="lazy"></div>
+        </article>
+        <article class="card">
+          <div class="card__meta"><span>04</span><h3>Put the bars anywhere</h3><p>Drag the header, the page bar or the tabs to another side of the window, inside or outside. Here the tabs live outside on the right.</p></div>
+          <div class="card__img"><img src="assets/img/settings.jpg" alt="Tabs docked outside the window" loading="lazy"></div>
+        </article>
+        <article class="card">
+          <div class="card__meta"><span>05</span><h3>Configs in one file</h3><p>Values, layout, colors and hotkeys save to a JSON file and load back with one call. Every element with a flag is included.</p></div>
+          <div class="card__img"><img src="assets/img/main-small.jpg" alt="Exora aimbot page" loading="lazy"></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3D: real footage scrubbed by scroll -->
+  <section class="world" id="world" data-scrub>
+    <div class="world__sticky">
+      <canvas class="world__canvas js-seq" width="1200" height="600"></canvas>
+      <div class="world__shade"></div>
+      <div class="world__copy">
+        <p class="statement__label">( 03 ) 3D mode</p>
+        <h2 class="world__title"><span>Pin it</span><span>to the world</span></h2>
+      </div>
+      <ol class="world__steps js-steps">
+        <li>One click and the menu becomes a panel next to your character.</li>
+        <li>It follows you and floats a little, like it weighs nothing.</li>
+        <li>Grab it, tilt it with Ctrl, push it further away.</li>
+        <li>Walk around it. There's a cover with the logo on the back.</li>
+      </ol>
+      <div class="world__bar"><i class="js-world-bar"></i></div>
+    </div>
+  </section>
+
+  <section class="angles">
+    <div class="angles__grid">
+      <figure class="angle reveal"><img src="assets/img/pin-front.jpg" alt="Pinned panel next to the character" loading="lazy"><figcaption>Next to you</figcaption></figure>
+      <figure class="angle reveal"><img src="assets/img/pin-right.jpg" alt="Pinned panel turned" loading="lazy"><figcaption>Turned</figcaption></figure>
+      <figure class="angle reveal"><img src="assets/img/pin-left.jpg" alt="Pinned panel tilted" loading="lazy"><figcaption>Tilted</figcaption></figure>
+      <figure class="angle reveal"><img src="assets/img/pin-back.jpg" alt="Back of the pinned panel" loading="lazy"><figcaption>From behind</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- numbers -->
+  <section class="stats">
+    <div class="stat reveal"><b class="js-num" data-to="6">0</b><span>element types</span></div>
+    <div class="stat reveal"><b class="js-num" data-to="15">0</b><span>places to dock the bars</span></div>
+    <div class="stat reveal"><b><i class="js-num" data-to="50">0</i>×</b><span>max size in 3D</span></div>
+    <div class="stat reveal"><b class="js-num" data-to="1">0</b><span>file to load</span></div>
+  </section>
+
+  <!-- code -->
+  <section class="code">
+    <div class="code__copy">
+      <p class="statement__label">( 04 ) Code</p>
+      <h2 class="big reveal-line"><span>Ten lines</span></h2>
+      <h2 class="big big--dim reveal-line"><span>to a working menu.</span></h2>
+      <p class="code__text reveal">Pages, tabs and sections, then the elements. Every element returns an object with <code>Set</code> and <code>Get</code>, and its value lands in <code>Exora.Flags</code>.</p>
+      <a class="btn btn--ghost magnetic" href="docs/getting-started/"><span>Read the docs →</span></a>
+    </div>
+    <div class="code__win reveal">
+      <div class="code__bar"><i></i><i></i><i></i><span>script.lua</span></div>
+<pre><code><span class="k">local</span> Exora = loadstring(game:HttpGet(LIBRARY_URL))()
+
+<span class="k">local</span> Window = Exora:<span class="f">CreateWindow</span>({ Title = <span class="s">"My Script"</span> })
+<span class="k">local</span> Main = Window:<span class="f">Page</span>({ Title = <span class="s">"Main"</span>, Icon = <span class="s">"aimbot"</span> })
+<span class="k">local</span> Combat = Main:<span class="f">Tab</span>({ Title = <span class="s">"General"</span> }):<span class="f">Section</span>({ Title = <span class="s">"Combat"</span> })
+
+Combat:<span class="f">Toggle</span>({ Title = <span class="s">"Enabled"</span>, Flag = <span class="s">"on"</span> })
+Combat:<span class="f">Slider</span>({ Title = <span class="s">"Smoothing"</span>, Min = <span class="n">0</span>, Max = <span class="n">20</span>, Default = <span class="n">6</span> })
+Combat:<span class="f">Dropdown</span>({ Title = <span class="s">"Target"</span>, Options = { <span class="s">"Head"</span>, <span class="s">"Torso"</span> } })
+Combat:<span class="f">ColorPicker</span>({ Title = <span class="s">"Color"</span>, Default = Color3.new(<span class="n">1</span>, <span class="n">1</span>, <span class="n">1</span>) })
+
+Window:<span class="f">SetPinned</span>(<span class="k">true</span>) <span class="c">-- and now it's in the world</span></code></pre>
+    </div>
+  </section>
+
+  <!-- video -->
+  <section class="video">
+    <p class="statement__label">( 05 ) Showcase</p>
+    <button class="video__frame reveal js-video" data-id="LTv8Sg9mhvE" aria-label="Play the showcase video">
+      <img src="assets/img/showcase.jpg" alt="Exora showcase video" loading="lazy">
+      <span class="video__play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+      <span class="video__time">1:28</span>
+    </button>
+  </section>
+
+  <!-- price -->
+  <section class="price" id="price">
+    <div class="price__inner">
+      <p class="statement__label">( 06 ) Get it</p>
+      <h2 class="price__big"><span class="reveal-line"><span>$10</span></span></h2>
+      <p class="price__sub reveal">One payment. No subscription.</p>
+      <ul class="price__list">
+        <li class="reveal">The library file</li>
+        <li class="reveal">Example script that uses every element</li>
+        <li class="reveal">Full docs on this site</li>
+      </ul>
+      <div class="price__cta">
+        <a class="btn btn--big js-buy magnetic" href="#" target="_blank" rel="noopener"><span>Buy on Discord</span></a>
+        <a class="btn btn--ghost magnetic" href="docs/"><span>Docs</span></a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot__word" aria-hidden="true">EXORA</div>
+  <div class="foot__row">
+    <span>Exora UI Library</span>
+    <span><a href="docs/">Docs</a> · <a href="https://www.youtube.com/watch?v=LTv8Sg9mhvE" target="_blank" rel="noopener">YouTube</a> · <a class="js-buy" href="#" target="_blank" rel="noopener">Discord</a></span>
+  </div>
+</footer>
+
+<script src="assets/js/site.js"></script>
+</body>
+</html>

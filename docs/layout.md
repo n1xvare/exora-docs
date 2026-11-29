@@ -44,4 +44,4 @@ local Trigger = General:Section({ Title = "Trigger", Side = "Right" })
 
 Sections grow to fit their elements. When a tab is taller than the window, it scrolls.
 
-![Window layout](assets/base.png){ .shot width="640" }
+![Window layout](assets/settings.jpg){ .shot width="640" }

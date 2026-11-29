@@ -2,7 +2,7 @@
 
 A row with a small color swatch. Clicking the swatch opens a picker with a saturation square, a hue bar and a hex field.
 
-![Color picker](../assets/picker.png){ .shot width="560" }
+![Color picker](../assets/picker.jpg){ .shot width="560" }
 
 ```lua
 local boxColor = Section:ColorPicker({

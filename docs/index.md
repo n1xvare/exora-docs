@@ -6,7 +6,7 @@ hide:
 
 <div class="hero" markdown>
 
-![Exora UI Library](assets/banner.png)
+![Exora UI Library](assets/settings.jpg)
 
 # Exora UI Library
 
@@ -40,4 +40,4 @@ end })
 
 </div>
 
-![Exora window](assets/base.png){ .shot width="720" }
+![Exora window](assets/settings.jpg){ .shot width="720" }

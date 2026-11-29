@@ -1,7 +1,5 @@
 # Dropdown
 
-![Dropdown](../assets/dd.png){ .shot width="560" }
-
 ## Single choice
 
 ```lua

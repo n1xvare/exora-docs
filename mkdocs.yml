@@ -1,6 +1,6 @@
 site_name: Exora
 site_description: Documentation for the Exora UI library for Roblox
-site_url: https://n1xvare.github.io/exora-docs/
+site_url: https://n1xvare.github.io/exora-docs/docs/
 copyright: Exora UI Library
 
 theme:
@@ -33,6 +33,9 @@ theme:
     - search.highlight
     - content.code.copy
     - toc.follow
+
+extra:
+  homepage: https://n1xvare.github.io/exora-docs/
 
 extra_css:
   - stylesheets/extra.css

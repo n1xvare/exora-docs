@@ -4,6 +4,10 @@ The pin icon in the header turns the menu into a panel in the game world. It han
 
 The panel has a thin body on the sides and a cover with the logo on the back, so it looks right from any angle.
 
+![Pinned panel with the control bar](assets/pin-bar.jpg){ .shot }
+
+![Back of the pinned panel](assets/pin-back.jpg){ .shot }
+
 ## Controls
 
 | Action | How |

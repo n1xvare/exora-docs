@@ -10,8 +10,8 @@ Exora:SetTheme("Dark")
 The moon icon in the header does the same for the user.
 
 <div class="grid" markdown>
-![Dark theme](assets/base.png){ .shot width="420" }
-![Light theme](assets/light.png){ .shot width="420" }
+![Dark theme](assets/settings.jpg){ .shot width="420" }
+![Light theme](assets/light.jpg){ .shot width="420" }
 </div>
 
 ## Accent colors

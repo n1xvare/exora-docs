@@ -2,7 +2,7 @@
 
 Any toggle can be switched with a key combo. Users set them up in the hotkey manager; you can also bind them from code.
 
-![Hotkey manager](assets/hotkeys.png){ .shot width="560" }
+![Hotkey manager](assets/hotkeys.jpg){ .shot width="560" }
 
 ## Hotkey manager
 
