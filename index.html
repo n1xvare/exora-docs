@@ -12,9 +12,9 @@
 <link rel="icon" href="assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/img/settings.jpg">
-<link rel="stylesheet" href="assets/css/site.css?v=730b4b7cd7">
+<link rel="stylesheet" href="assets/css/site.css?v=853931447e">
 </head>
 <body class="is-loading">
 
@@ -25,11 +25,11 @@
   <div class="loader__bar"><i class="js-bar"></i></div>
 </div>
 <div class="grain" aria-hidden="true"></div>
-<div class="cursor" aria-hidden="true"></div>
 
 <header class="nav js-nav">
   <a class="nav__brand" href="#top"><img src="assets/img/logo.png" alt="" width="22" height="22"> Exora</a>
   <nav class="nav__links">
+    <a href="#demo">Try it</a>
     <a href="#features">Features</a>
     <a href="#world">3D mode</a>
     <a href="docs/">Docs</a>
@@ -73,10 +73,38 @@
     <p class="statement__text js-words">You write the features. Exora takes care of the menu: layout, animation, themes, hotkeys and configs. One file, one loadstring, and it looks the same in every game.</p>
   </section>
 
+  <!-- LIVE DEMO -->
+  <section class="demo js-demo" id="demo">
+    <div class="demo__head">
+      <div>
+        <p class="label">( 02 ) Try it</p>
+        <h2 class="big js-lines">Click around.<br><span class="dim">It's the same menu.</span></h2>
+      </div>
+      <p class="demo__note js-up">Every frame here was rendered from the real library running the example script, so it looks exactly like it does in game. Switch pages and tabs, flip toggles, drag sliders, open dropdowns and the gear menus, change the accent with the two dots, switch to light with the moon, or drag the menu by its top bar.</p>
+    </div>
+    <div class="demo__grid">
+      <div class="demo__stage js-demo-stage"></div>
+      <aside class="demo__side">
+        <div class="demo__ctl">
+          <p class="demo__ctl-title">Theme</p>
+          <div class="demo__seg"><button data-theme-set="Dark">Dark</button><button data-theme-set="Light">Light</button></div>
+          <p class="demo__ctl-title">Accent</p>
+          <div class="demo__seg demo__seg--wrap">
+            <button data-accent="245,245,248|150,150,158">Mono</button><button data-accent="255,72,44|255,130,0">Ember</button><button data-accent="200,40,255|70,90,255">Violet</button><button data-accent="0,120,255|40,190,255">Ice</button>
+          </div>
+        </div>
+        <div class="dm-log">
+          <div class="dm-log__bar"><span>Output</span><button class="js-clear">clear</button></div>
+          <div class="dm-log__body js-log"></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
   <!-- FEATURES (pinned, moves sideways) -->
   <section class="features js-features" id="features">
     <div class="features__head">
-      <p class="label">( 02 ) Inside</p>
+      <p class="label">( 03 ) Inside</p>
       <p class="features__count"><span class="js-feat-num">01</span> / 05</p>
     </div>
     <div class="features__track js-track">
@@ -108,7 +136,7 @@
     <canvas class="world__canvas js-seq"></canvas>
     <div class="world__shade"></div>
     <div class="world__copy">
-      <p class="label">( 03 ) 3D mode</p>
+      <p class="label">( 04 ) 3D mode</p>
       <h2 class="world__title"><span class="js-w1">Pin it</span><span class="js-w2">to the world</span></h2>
     </div>
     <div class="world__steps">
@@ -138,7 +166,7 @@
   <!-- CODE -->
   <section class="code">
     <div class="code__copy">
-      <p class="label">( 04 ) Code</p>
+      <p class="label">( 05 ) Code</p>
       <h2 class="big js-lines">Ten lines<br><span class="dim">to a working menu.</span></h2>
       <p class="code__text js-up">Pages, tabs and sections, then the elements. Every element returns an object with <code>Set</code> and <code>Get</code>, and its value lands in <code>Exora.Flags</code>.</p>
       <a class="btn btn--ghost js-up" href="docs/getting-started/"><span>Read the docs →</span></a>
@@ -162,7 +190,7 @@ Window:<span class="f">SetPinned</span>(<span class="k">true</span>) <span class
 
   <!-- VIDEO -->
   <section class="video">
-    <p class="label">( 05 ) Showcase</p>
+    <p class="label">( 06 ) Showcase</p>
     <button class="video__frame js-video js-clip" data-id="LTv8Sg9mhvE" aria-label="Play the showcase video">
       <img src="assets/img/showcase.jpg" alt="Exora showcase video" width="1280" height="720" loading="lazy">
       <span class="video__play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
@@ -172,7 +200,7 @@ Window:<span class="f">SetPinned</span>(<span class="k">true</span>) <span class
 
   <!-- PRICE -->
   <section class="price" id="price">
-    <p class="label">( 06 ) Get it</p>
+    <p class="label">( 07 ) Get it</p>
     <h2 class="price__big js-chars">$10</h2>
     <p class="price__sub js-up">One payment. No subscription.</p>
     <ul class="price__list">
@@ -202,6 +230,8 @@ Window:<span class="f">SetPinned</span>(<span class="k">true</span>) <span class
 <script src="assets/vendor/ScrollTrigger.min.js?v=c07f287653"></script>
 <script src="assets/vendor/ScrollSmoother.min.js?v=43969538fc"></script>
 <script src="assets/vendor/SplitText.min.js?v=ac0878d9c0"></script>
-<script src="assets/js/site.js?v=5d15821461"></script>
+<script src="assets/demo/states.js?v=aebde9f797"></script>
+<script src="assets/js/demo.js?v=b6765be2fd"></script>
+<script src="assets/js/site.js?v=aceb637f9c"></script>
 </body>
 </html>
