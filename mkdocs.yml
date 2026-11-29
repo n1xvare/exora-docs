@@ -5,10 +5,11 @@ copyright: Exora UI Library
 
 theme:
   name: material
+  custom_dir: overrides
   logo: assets/logo.png
   favicon: assets/favicon.png
   font:
-    text: Inter
+    text: Inter Tight
     code: JetBrains Mono
   palette:
     - scheme: slate
@@ -78,3 +79,4 @@ nav:
       - API reference: api.md
       - Icons: icons.md
       - FAQ: faq.md
+  - Buy · $10: https://discord.gg/pjS3n9xehq

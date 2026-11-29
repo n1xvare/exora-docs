@@ -23,4 +23,4 @@ There's no font option. The layout is measured for the built-in font.
 **Does it work on mobile?**
 Taps and dragging work with touch. There's no on-screen button to open and close the menu, so on a phone you need another way to call `Window:Toggle()`.
 
-Something not covered here? Open a ticket on our Discord.
+Something not covered here? Open a ticket on our [Discord](https://discord.gg/pjS3n9xehq).
