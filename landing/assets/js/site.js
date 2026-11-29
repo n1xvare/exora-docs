@@ -1,203 +1,258 @@
-// Exora site: preloader, scroll-driven scenes, reveals, counters, cursor. No libraries.
+// Exora landing page. GSAP + ScrollTrigger + ScrollSmoother + SplitText (served from assets/vendor).
 (() => {
   "use strict";
-  // Put the Discord invite here; every "Buy" button uses it.
+  // Discord invite for every "Buy" button. Leave as "#price" until there is one.
   const DISCORD_URL = "#price";
 
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-  const lerp = (a, b, t) => a + (b - a) * t;
-  const ease = t => 1 - Math.pow(1 - t, 3);
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const touch = matchMedia("(hover: none), (pointer: coarse)").matches;
+  const hasGsap = typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined";
 
-  $$(".js-buy").forEach(a => { if (DISCORD_URL !== "#price") a.href = DISCORD_URL; else { a.href = "#price"; a.removeAttribute("target"); } });
+  $$(".js-buy").forEach(a => {
+    if (DISCORD_URL !== "#price") { a.href = DISCORD_URL; a.target = "_blank"; a.rel = "noopener"; }
+  });
 
-  // ---------- image sequence for the 3D section ----------
-  const SEQ = 77;
-  const frames = [];
-  let framesLoaded = 0;
-  const seqSrc = i => `assets/seq/f${String(i + 1).padStart(3, "0")}.jpg`;
-  function loadFrames() {
-    for (let i = 0; i < SEQ; i++) {
-      const im = new Image();
-      im.decoding = "async";
-      im.onload = im.onerror = () => { framesLoaded++; };
-      im.src = seqSrc(i);
-      frames[i] = im;
-    }
-  }
-
-  // ---------- preloader ----------
-  const countEl = $(".js-count");
-  const barEl = $(".loader__bar i");
-  const critical = $$(".hero img");
-  let shown = 0;
-  const started = performance.now();
-  loadFrames();
-  function loaderTick(now) {
-    const imgsDone = critical.filter(i => i.complete).length / Math.max(1, critical.length);
-    const real = 0.55 * imgsDone + 0.45 * (framesLoaded / SEQ);
-    const timeCap = clamp((now - started) / 1800, 0, 1);       // never faster than ~1.8 s
-    const target = Math.min(real, timeCap, 1);
-    shown = lerp(shown, target, 0.12);
-    if (target >= 1 && shown > 0.995) shown = 1;
-    const n = Math.round(shown * 100);
-    countEl.textContent = String(n).padStart(3, "0");
-    barEl.style.width = n + "%";
-    const giveUp = now - started > 7000;                      // slow network: don't hold the page forever
-    if (shown >= 1 || giveUp) {
-      countEl.textContent = "100"; barEl.style.width = "100%";
-      setTimeout(() => {
-        document.body.classList.add("is-ready");
-        document.body.classList.remove("is-loading");
-        setTimeout(() => { const l = $(".loader"); if (l) l.style.display = "none"; }, 1400);
-      }, 250);
-      return;
-    }
-    requestAnimationFrame(loaderTick);
-  }
-  requestAnimationFrame(loaderTick);
-
-  // ---------- word split for the statement ----------
-  const words = $(".js-words");
-  if (words) {
-    words.innerHTML = words.textContent.trim().split(/\s+/).map(w => `<span class="w">${w}</span>`).join(" ");
-  }
-  const wordEls = $$(".statement__text .w");
-
-  // ---------- scroll scenes ----------
-  const scenes = $$("[data-scrub]");
-  const progress = el => {
-    const r = el.getBoundingClientRect();
-    const total = el.offsetHeight - innerHeight;
-    return total > 0 ? clamp(-r.top / total, 0, 1) : 0;
-  };
-  const heroSec = $(".hero"), heroScreen = $(".js-hero-screen"), heroTitle = $(".hero__title");
-  const statSec = $(".statement");
-  const featSec = $(".features"), track = $(".js-track"), featNum = $(".js-feat-num");
-  const worldSec = $(".world"), canvas = $(".js-seq"), steps = $$(".js-steps li"), worldBar = $(".js-world-bar");
-  const ctx = canvas && canvas.getContext("2d");
-  const marquee = $(".js-marquee");
-
-  const smooth = { hero: 0, feat: 0, world: 0, mq: 0 };
-  let lastY = scrollY, velocity = 0, lastFrame = -1;
-
-  function drawFrame(i) {
-    const im = frames[i];
-    if (!ctx || !im || !im.complete || !im.naturalWidth) return false;
-    const cw = canvas.clientWidth, ch = canvas.clientHeight, dpr = Math.min(devicePixelRatio || 1, 2);
-    if (canvas.width !== Math.round(cw * dpr) || canvas.height !== Math.round(ch * dpr)) { canvas.width = Math.round(cw * dpr); canvas.height = Math.round(ch * dpr); }
-    const s = Math.max(canvas.width / im.naturalWidth, canvas.height / im.naturalHeight);
-    const w = im.naturalWidth * s, h = im.naturalHeight * s;
-    ctx.drawImage(im, (canvas.width - w) / 2, (canvas.height - h) / 2, w, h);
-    return true;
-  }
-
-  function frame() {
-    const y = scrollY;
-    velocity = lerp(velocity, y - lastY, 0.1);
-    lastY = y;
-
-    // hero: the screenshot starts laid back in 3D and stands up; the title slides away
-    if (heroSec) {
-      smooth.hero = lerp(smooth.hero, progress(heroSec), reduced ? 1 : 0.14);
-      const p = ease(clamp(smooth.hero / 0.7, 0, 1));
-      heroScreen.style.transform = `translateY(${lerp(0, -30, p)}vh) rotateX(${lerp(58, 0, p)}deg) scale(${lerp(0.82, 1, p)})`;
-      heroTitle.style.transform = `translateY(${lerp(0, -18, p)}vh) scale(${lerp(1, 0.86, p)})`;
-      heroTitle.style.opacity = String(lerp(1, 0.08, p));
-    }
-
-    // statement: words light up one by one
-    if (statSec && wordEls.length) {
-      const p = clamp(progress(statSec) * 1.25, 0, 1);
-      const lit = Math.floor(p * wordEls.length);
-      wordEls.forEach((w, i) => w.classList.toggle("on", i < lit));
-    }
-
-    // features: vertical scroll moves the track sideways
-    if (featSec && track) {
-      smooth.feat = lerp(smooth.feat, progress(featSec), reduced ? 1 : 0.12);
-      const max = track.scrollWidth - innerWidth;
-      track.style.transform = `translate3d(${-smooth.feat * Math.max(0, max)}px,0,0)`;
-      const n = clamp(Math.round(smooth.feat * 4) + 1, 1, 5);
-      featNum.textContent = String(n).padStart(2, "0");
-    }
-
-    // 3D: real footage of the pinned panel, one frame per scroll step
-    if (worldSec && ctx) {
-      smooth.world = lerp(smooth.world, progress(worldSec), reduced ? 1 : 0.15);
-      const p = smooth.world;
-      const i = clamp(Math.round(p * (SEQ - 1)), 0, SEQ - 1);
-      if (i !== lastFrame && drawFrame(i)) lastFrame = i;
-      if (lastFrame < 0) drawFrame(0) && (lastFrame = 0);
-      const s = clamp(Math.floor(p * steps.length), 0, steps.length - 1);
-      steps.forEach((li, k) => li.classList.toggle("on", k === s));
-      worldBar.style.width = (p * 100) + "%";
-    }
-
-    // marquee: drifts on its own, speeds up and flips with scroll
-    if (marquee) {
-      const half = marquee.scrollWidth / 2;
-      const dir = velocity < -0.5 ? 1 : -1;                     // scrolling up reverses it
-      smooth.mq += dir * (0.6 + Math.abs(velocity) * 0.4);
-      if (smooth.mq <= -half) smooth.mq += half;
-      if (smooth.mq > 0) smooth.mq -= half;
-      marquee.style.transform = `translate3d(${smooth.mq}px,0,0) skewX(${clamp(-velocity * 0.25, -8, 8)}deg)`;
-    }
-    requestAnimationFrame(frame);
-  }
-  requestAnimationFrame(frame);
-  addEventListener("resize", () => { lastFrame = -1; });
-
-  // ---------- reveal on view ----------
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-  }), { threshold: 0.18, rootMargin: "0px 0px -6% 0px" });
-  $$(".reveal, .reveal-line").forEach(el => { if (!el.closest(".hero")) io.observe(el); });
-
-  // ---------- counters ----------
-  const cio = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting) return;
-    cio.unobserve(e.target);
-    const el = e.target, to = +el.dataset.to, t0 = performance.now(), dur = 1600;
-    const step = now => {
-      const t = clamp((now - t0) / dur, 0, 1);
-      el.textContent = Math.round(ease(t) * to);
-      if (t < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-  }), { threshold: 0.6 });
-  $$(".js-num").forEach(el => cio.observe(el));
-
-  // ---------- cursor + magnetic buttons ----------
-  const cur = $(".cursor");
-  if (cur && matchMedia("(hover: hover) and (pointer: fine)").matches) {
-    let mx = innerWidth / 2, my = innerHeight / 2, cx = mx, cy = my;
-    addEventListener("mousemove", e => { mx = e.clientX; my = e.clientY; cur.classList.add("is-on"); });
-    document.addEventListener("mouseleave", () => cur.classList.remove("is-on"));
-    (function loop() {
-      cx = lerp(cx, mx, 0.2); cy = lerp(cy, my, 0.2);
-      cur.style.transform = `translate3d(${cx}px,${cy}px,0)`;
-      requestAnimationFrame(loop);
-    })();
-    $$("a, button").forEach(el => {
-      el.addEventListener("mouseenter", () => cur.classList.add("is-big"));
-      el.addEventListener("mouseleave", () => cur.classList.remove("is-big"));
-    });
-    $$(".magnetic").forEach(el => {
-      el.addEventListener("mousemove", e => {
-        const r = el.getBoundingClientRect();
-        const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
-        el.style.transform = `translate(${dx * 0.25}px, ${dy * 0.3}px)`;
-      });
-      el.addEventListener("mouseleave", () => { el.style.transition = "transform .6s cubic-bezier(.22,1,.36,1)"; el.style.transform = ""; setTimeout(() => { el.style.transition = ""; }, 600); });
-    });
-  }
-
-  // ---------- video: load YouTube only on click ----------
+  // video: YouTube only loads when clicked
   const vid = $(".js-video");
   if (vid) vid.addEventListener("click", () => {
     vid.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${vid.dataset.id}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Exora showcase"></iframe>`;
   }, { once: true });
+
+  // ---------- 3D footage frames ----------
+  const SEQ = 77;
+  const frames = new Array(SEQ);
+  const canvas = $(".js-seq");
+  const ctx = canvas && canvas.getContext("2d");
+  const seq = { frame: 0 };
+  let drawn = -1;
+  function fitCanvas() {
+    if (!canvas) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(canvas.clientWidth * dpr);
+    canvas.height = Math.round(canvas.clientHeight * dpr);
+    drawn = -1;
+    render();
+  }
+  function render() {
+    if (!ctx) return;
+    let i = Math.round(seq.frame);
+    // if this frame isn't loaded yet, show the closest one that is
+    let k = i;
+    while (k >= 0 && !(frames[k] && frames[k].complete && frames[k].naturalWidth)) k--;
+    if (k < 0 || k === drawn) return;
+    const im = frames[k];
+    const s = Math.max(canvas.width / im.naturalWidth, canvas.height / im.naturalHeight);
+    const w = im.naturalWidth * s, h = im.naturalHeight * s;
+    ctx.drawImage(im, (canvas.width - w) / 2, (canvas.height - h) / 2, w, h);
+    drawn = k;
+  }
+  function loadFrames() {
+    let i = 0;
+    const next = () => {
+      if (i >= SEQ) return;
+      const n = i++;
+      const im = new Image();
+      im.onload = () => { if (n === Math.round(seq.frame) || drawn < 0) { drawn = -1; render(); } next(); };
+      im.onerror = next;
+      im.src = `assets/seq/f${String(n + 1).padStart(3, "0")}.jpg`;
+      frames[n] = im;
+    };
+    for (let k = 0; k < 4; k++) next();   // 4 downloads at a time
+  }
+
+  // no GSAP or reduced motion: plain page, everything visible
+  if (!hasGsap || reduced) {
+    $(".loader").remove();
+    document.body.classList.remove("is-loading");
+    loadFrames();
+    fitCanvas();
+    addEventListener("resize", fitCanvas);
+    return;
+  }
+
+  document.documentElement.classList.add("js-motion");
+  gsap.registerPlugin(ScrollTrigger, ScrollSmoother, SplitText);
+  ScrollTrigger.config({ ignoreMobileResize: true });
+
+  // smooth scrolling on desktop only; phones keep their native scroll
+  const smoother = touch ? null : ScrollSmoother.create({ wrapper: "#smooth-wrapper", content: "#smooth-content", smooth: 1.1, effects: false });
+  if (smoother) smoother.paused(true);
+
+  // anchor links go through the smoother
+  $$('a[href^="#"]').forEach(a => a.addEventListener("click", e => {
+    const id = a.getAttribute("href");
+    const t = id.length > 1 && $(id);
+    if (!t) return;
+    e.preventDefault();
+    if (smoother) smoother.scrollTo(t, true, "top 60px"); else t.scrollIntoView({ behavior: "smooth" });
+  }));
+
+  // ---------- preloader ----------
+  const heroTitle = new SplitText(".js-hero-title", { type: "chars", charsClass: "char" });
+  gsap.set(heroTitle.chars, { yPercent: 110 });
+  gsap.set(".js-fade", { y: 24 });
+  gsap.set(".js-screen", { rotateX: 52, scale: 0.86, yPercent: 8 });
+
+  const count = $(".js-count"), bar = $(".js-bar");
+  const counter = { v: 0 };
+  const heroImg = $(".js-screen img");
+  const ready = Promise.all([
+    document.fonts ? document.fonts.ready.catch(() => {}) : Promise.resolve(),
+    heroImg.complete ? Promise.resolve() : new Promise(r => { heroImg.onload = heroImg.onerror = r; }),
+    new Promise(r => setTimeout(r, 1100)),
+  ]);
+  const safety = new Promise(r => setTimeout(r, 4000));   // never hold the page longer than this
+
+  const intro = gsap.timeline({ paused: true });
+  intro
+    .to(".loader__word span", { yPercent: -110, duration: 0.7, stagger: 0.04, ease: "power3.in" })
+    .to(".loader", { yPercent: -100, duration: 1, ease: "expo.inOut" }, "-=0.15")
+    .to(heroTitle.chars, { yPercent: 0, duration: 1.2, stagger: 0.05, ease: "expo.out" }, "-=0.45")
+    .to(".js-fade", { opacity: 1, y: 0, duration: 1, stagger: 0.08, ease: "power3.out" }, "-=0.9")
+    .to(".js-screen", { yPercent: 0, duration: 1.4, ease: "expo.out" }, "-=1.1")
+    .add(() => {
+      $(".loader").remove();
+      document.body.classList.remove("is-loading");
+      if (smoother) smoother.paused(false);
+      ScrollTrigger.refresh();
+    });
+
+  gsap.to(".loader__word span", { yPercent: 0, duration: 0.9, stagger: 0.05, ease: "expo.out" });
+  const countTween = gsap.to(counter, {
+    v: 90, duration: 1.1, ease: "power2.out",
+    onUpdate: () => { count.textContent = Math.round(counter.v); gsap.set(bar, { scaleX: counter.v / 100 }); },
+  });
+  Promise.race([ready, safety]).then(() => {
+    countTween.kill();
+    gsap.to(counter, {
+      v: 100, duration: 0.35, ease: "power1.out",
+      onUpdate: () => { count.textContent = Math.round(counter.v); gsap.set(bar, { scaleX: counter.v / 100 }); },
+      onComplete: () => { intro.play(); loadFrames(); },
+    });
+  });
+
+  // ---------- nav: solid after the top, hides on the way down ----------
+  const nav = $(".js-nav");
+  ScrollTrigger.create({
+    start: 0, end: "max",
+    onUpdate: self => {
+      const y = self.scroll();
+      nav.classList.toggle("is-solid", y > 40);
+      nav.classList.toggle("is-hidden", self.direction === 1 && y > 400);
+    },
+  });
+
+  // ---------- hero ----------
+  gsap.to(".js-screen", {
+    rotateX: 0, scale: 1, ease: "none",
+    scrollTrigger: { trigger: ".hero__stage", start: "top 85%", end: "top 12%", scrub: true },
+  });
+  gsap.to(heroTitle.chars, {
+    yPercent: i => -30 - i * 14, ease: "none",
+    scrollTrigger: { trigger: ".js-hero", start: "top top", end: "45% top", scrub: true },
+  });
+
+  // ---------- marquee: endless loop that speeds up with scroll ----------
+  const loop = gsap.to(".js-marquee", { xPercent: -50, duration: 32, ease: "none", repeat: -1 });
+  ScrollTrigger.create({
+    trigger: ".marquee", start: "top bottom", end: "bottom top",
+    onUpdate: self => {
+      const dir = self.direction;                       // scrolling up runs it backwards
+      const boost = 1 + Math.min(Math.abs(self.getVelocity()) / 400, 5);
+      gsap.to(loop, {
+        timeScale: dir * boost, duration: 0.2, overwrite: true,
+        onComplete: () => gsap.to(loop, { timeScale: dir, duration: 1, overwrite: true }),
+      });
+    },
+  });
+
+  // ---------- statement: words light up ----------
+  const words = new SplitText(".js-words", { type: "words" });
+  gsap.fromTo(words.words, { opacity: 0.12 }, {
+    opacity: 1, stagger: 0.1, ease: "none",
+    scrollTrigger: { trigger: ".statement", start: "top 70%", end: "bottom 65%", scrub: true },
+  });
+
+  // ---------- features: pinned, vertical scroll moves the cards sideways ----------
+  const track = $(".js-track"), featNum = $(".js-feat-num");
+  const dist = () => Math.max(0, track.scrollWidth - innerWidth);
+  gsap.to(track, {
+    x: () => -dist(), ease: "none",
+    scrollTrigger: {
+      trigger: ".js-features", pin: true, start: "top top", end: () => "+=" + dist(), scrub: 0.8, invalidateOnRefresh: true,
+      onUpdate: self => { featNum.textContent = String(Math.min(5, Math.round(self.progress * 4) + 1)).padStart(2, "0"); },
+    },
+  });
+
+  // ---------- 3D: pinned, real footage follows the scroll ----------
+  const steps = $$(".js-step");
+  const world = gsap.timeline({
+    defaults: { ease: "none" },
+    scrollTrigger: { trigger: ".js-world", pin: true, start: "top top", end: "+=260%", scrub: 0.6 },
+  });
+  world.to(seq, { frame: SEQ - 1, duration: 4, onUpdate: render }, 0);
+  world.fromTo(".js-world-bar", { scaleX: 0 }, { scaleX: 1, duration: 4 }, 0);
+  world.from(".js-w1", { yPercent: 60, opacity: 0, duration: 0.4, ease: "power2.out" }, 0);
+  world.from(".js-w2", { yPercent: 60, opacity: 0, duration: 0.4, ease: "power2.out" }, 0.1);
+  steps.forEach((p, i) => {
+    world.fromTo(p, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.25 }, i + 0.05);
+    if (i < steps.length - 1) world.to(p, { opacity: 0, y: -24, duration: 0.25 }, i + 0.75);
+  });
+  fitCanvas();
+  addEventListener("resize", fitCanvas);
+
+  // ---------- reveals ----------
+  gsap.set(".js-up", { y: 40 });
+  ScrollTrigger.batch(".js-up", {
+    start: "top 88%", once: true,
+    onEnter: b => gsap.to(b, { opacity: 1, y: 0, duration: 1.1, stagger: 0.08, ease: "power3.out" }),
+  });
+  $$(".js-clip").forEach(el => {
+    const img = el.querySelector("img");
+    gsap.timeline({ scrollTrigger: { trigger: el, start: "top 85%", once: true } })
+      .from(el, { clipPath: "inset(14% 14% 14% 14% round 18px)", duration: 1.4, ease: "expo.out" })
+      .from(img, { scale: 1.25, duration: 1.6, ease: "expo.out" }, 0);
+  });
+  $$(".js-lines").forEach(el => {
+    const s = new SplitText(el, { type: "lines", mask: "lines" });
+    gsap.from(s.lines, { yPercent: 105, duration: 1.1, stagger: 0.1, ease: "expo.out", scrollTrigger: { trigger: el, start: "top 85%", once: true } });
+  });
+  $$(".js-chars").forEach(el => {
+    const s = new SplitText(el, { type: "chars", charsClass: "char" });
+    gsap.from(s.chars, { yPercent: 110, duration: 1.3, stagger: 0.07, ease: "expo.out", scrollTrigger: { trigger: el, start: "top 80%", once: true } });
+  });
+
+  // ---------- counters ----------
+  $$(".js-num").forEach(el => {
+    const to = +el.dataset.to, o = { v: 0 };
+    el.textContent = "0";
+    gsap.to(o, {
+      v: to, duration: 1.6, ease: "power3.out",
+      onUpdate: () => { el.textContent = Math.round(o.v); },
+      scrollTrigger: { trigger: el, start: "top 90%", once: true },
+    });
+  });
+
+  // ---------- footer word ----------
+  gsap.from(".js-foot", { yPercent: 35, opacity: 0.3, ease: "none", scrollTrigger: { trigger: ".foot", start: "top bottom", end: "bottom bottom", scrub: true } });
+
+  // ---------- cursor ----------
+  const cur = $(".cursor");
+  if (cur && !touch) {
+    const xTo = gsap.quickTo(cur, "x", { duration: 0.35, ease: "power3" });
+    const yTo = gsap.quickTo(cur, "y", { duration: 0.35, ease: "power3" });
+    addEventListener("mousemove", e => { xTo(e.clientX); yTo(e.clientY); gsap.to(cur, { opacity: 1, duration: 0.3, overwrite: "auto" }); });
+    document.addEventListener("mouseleave", () => gsap.to(cur, { opacity: 0, duration: 0.3 }));
+    $$("a, button").forEach(el => {
+      el.addEventListener("mouseenter", () => gsap.to(cur, { scale: 3.5, duration: 0.35 }));
+      el.addEventListener("mouseleave", () => gsap.to(cur, { scale: 1, duration: 0.35 }));
+    });
+  }
+
+  // images that finish loading can change the layout: measure again once they're all in
+  let pending = 0;
+  $$("img").forEach(img => { if (!img.complete) { pending++; img.addEventListener("load", () => { if (--pending === 0) ScrollTrigger.refresh(); }, { once: true }); } });
+  addEventListener("load", () => ScrollTrigger.refresh());
 })();
