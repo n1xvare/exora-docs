@@ -1,0 +1,77 @@
+site_name: Exora
+site_description: Documentation for the Exora UI library for Roblox
+site_url: https://n1xvare.github.io/exora-docs/
+copyright: Exora UI Library
+
+theme:
+  name: material
+  logo: assets/logo.png
+  favicon: assets/favicon.png
+  font:
+    text: Inter
+    code: JetBrains Mono
+  palette:
+    - scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Light theme
+    - scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Dark theme
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - toc.follow
+
+extra_css:
+  - stylesheets/extra.css
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.inlinehilite
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.tabbed:
+      alternate_style: true
+
+nav:
+  - Home: index.md
+  - Getting started:
+      - Installation: getting-started.md
+      - Creating a window: window.md
+      - Pages, tabs and sections: layout.md
+  - Elements:
+      - Overview: elements/index.md
+      - Toggle: elements/toggle.md
+      - Slider: elements/slider.md
+      - Dropdown: elements/dropdown.md
+      - Color picker: elements/colorpicker.md
+      - Button and label: elements/button-label.md
+  - Features:
+      - Themes and colors: themes.md
+      - Layout zones: zones.md
+      - Hotkeys: hotkeys.md
+      - Configs and flags: configs.md
+      - 3D pin mode: pin.md
+  - Reference:
+      - API reference: api.md
+      - Icons: icons.md
+      - FAQ: faq.md
