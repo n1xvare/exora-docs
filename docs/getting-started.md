@@ -27,7 +27,7 @@ When the library has loaded, the console shows `[Exora] loaded v1.14.4` (or what
 | `writefile`, `readfile`, `isfile`, `isfolder`, `makefolder` | caching images, configs | no icons, no configs |
 | `getcustomasset` (or `getsynasset`) | icons, glow and shadow images | the menu works, but without icons |
 
-Images are downloaded once and cached in the `InFamous/v1` folder of your executor's workspace.
+Images are downloaded once and cached locally in your executor's workspace.
 
 ## Your first window
 

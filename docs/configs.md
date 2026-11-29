@@ -32,7 +32,7 @@ Exora:SaveConfig("legit")   -- returns true on success
 Exora:LoadConfig("legit")   -- returns false if the file doesn't exist
 ```
 
-A config is a JSON file at `InFamous/<name>.json` in the executor's workspace. It stores:
+A config is a JSON file in the executor's workspace, saved and loaded by name. It stores:
 
 - the value of every element that has a `Flag`
 - where the header, page bar and tabs are docked
