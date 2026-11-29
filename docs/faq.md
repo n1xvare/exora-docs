@@ -1,7 +1,7 @@
 # FAQ
 
 **The menu shows up without icons.**
-Your executor is missing `getcustomasset` or the file functions, or the image download failed. The menu works without them. Delete the `InFamous/v1` folder in the executor's workspace and run the script again to download the images again.
+Your executor is missing `getcustomasset` or the file functions, or the image download failed. The menu works without them. Check that your executor supports the functions listed on the [installation](getting-started.md#executor-requirements) page, then run the script again.
 
 **`loadstring` returns nil.**
 Your executor's Luau is too old for `@native`. Use the second loader on the [installation](getting-started.md#loading) page.
@@ -15,7 +15,7 @@ getgenv().ExoraWindow = Exora:CreateWindow({ Title = "My Script" })
 ```
 
 **Where are configs saved?**
-In `InFamous/<name>.json` in the executor's workspace folder.
+As JSON files in the executor's workspace folder. Use `SaveConfig(name)` and `LoadConfig(name)` to work with them, see [configs](configs.md).
 
 **Can I change the font?**
 There's no font option. The layout is measured for the built-in font.
