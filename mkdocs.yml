@@ -69,12 +69,15 @@ nav:
       - Dropdown: elements/dropdown.md
       - Color picker: elements/colorpicker.md
       - Button and label: elements/button-label.md
+      - Keybind: elements/keybind.md
   - Features:
       - Themes and colors: themes.md
       - Layout zones: zones.md
       - Hotkeys: hotkeys.md
       - Configs and flags: configs.md
       - 3D pin mode: pin.md
+      - Watermark and keybinds: overlays.md
+      - Key system: key-system.md
   - Reference:
       - API reference: api.md
       - Icons: icons.md

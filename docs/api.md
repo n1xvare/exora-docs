@@ -13,6 +13,7 @@ Everything on one page. `Exora` is what the loader returns.
 | `Exora:SetOpacity(v)` | | 0.2 to 1 |
 | `Exora:SaveConfig(name)` | boolean | |
 | `Exora:LoadConfig(name)` | boolean | |
+| `Exora:KeySystem(options)` | boolean | [Key system](key-system.md), waits for the user |
 | `Exora.Flags` | table | flag → current value |
 | `Exora.Options` | table | flag → element |
 | `Exora.Icons` | table | icon names |
@@ -41,6 +42,8 @@ Everything on one page. `Exora` is what the loader returns.
 | `Window:SetSnap(on)` | | |
 | `Window:SetPinBar(on)` | | |
 | `Window:PushPinned(studs)` | | |
+| `Window:Watermark(options)` | Watermark | [Overlays](overlays.md#watermark) |
+| `Window:KeybindList(options)` | KeybindList | [Overlays](overlays.md#keybind-list) |
 | `Window:Destroy()` | | |
 | `Window.Visible`, `Window.Pinned` | boolean | read only |
 
@@ -71,6 +74,7 @@ Callbacks you can set on the window:
 | `Section:ColorPicker(options)` | [Color picker](elements/colorpicker.md) |
 | `Section:Button(options)` | [Button](elements/button-label.md) |
 | `Section:Label(text)` | [Label](elements/button-label.md#label) |
+| `Section:Keybind(options)` | [Keybind](elements/keybind.md) |
 
 ## Elements
 
