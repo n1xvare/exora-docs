@@ -1,6 +1,6 @@
 # Indicators
 
-A compact HUD in the menu's accent color: a watermark line, the list of enabled features, keybinds, spectators, cooldowns and notifications. Small type, one accent line on top of each box, quiet motion. Boxes stack in a left and a right column, and boxes in one column share a width.
+HUD boxes made from the menu's own parts: the same dark surface with the warm accent glow, section-style headers, checkboxes, key fields and slider bars. There is a watermark, the list of enabled features, keybinds, spectators, cooldowns and notifications. Boxes stack in a left and a right column, share a width per column, and rows slide in and out.
 
 ![Indicators](assets/hud.png){ .shot }
 
@@ -21,7 +21,7 @@ Boxes: `Watermark`, `Modules`, `Keybinds`, `Spectators`, `Cooldowns`.
 
 ## Filled by the menu
 
-- **Modules** lists every enabled toggle that has `Indicator = true` or a hotkey, and active Toggle-mode keybinds. The longest name is on top, the key is in brackets.
+- **Modules** lists every enabled toggle that has `Indicator = true` or a hotkey, and active Toggle-mode keybinds. Each row has a checkbox and the key in a field on the right.
 - **Keybinds** lists the active binds with their key or mode.
 - The accent follows `Exora:SetAccent` and the color picker.
 
@@ -46,4 +46,4 @@ HUD:SetEditMode(true)
 Window:Notify({ Title = "Config saved", Text = "InFamous/default.json", Duration = 4 })
 ```
 
-Small boxes stack in the bottom right corner, a line under each one shows the time left. `Exora:Notify(...)` does the same.
+Small boxes stack in the bottom right corner, a slider-like line under each one shows the time left. `Exora:Notify(...)` does the same.
