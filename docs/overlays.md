@@ -1,6 +1,6 @@
-# Watermark and keybind list
+# Indicators
 
-Two small cards with the same look as the menu. They live outside the window, so they stay on screen when the menu is hidden. Drag them anywhere with the mouse.
+Small cards with the same look as the menu. Rows slide in and out and the cards resize smoothly. They live outside the window, so they stay on screen when the menu is hidden. Drag them anywhere with the mouse.
 
 ## Watermark
 
@@ -52,3 +52,43 @@ A common setup is a toggle for each card in your settings page:
 Section:Toggle({ Title = "Watermark", Default = true, Callback = function(v) wm:SetVisible(v) end })
 Section:Toggle({ Title = "Keybind list", Default = true, Callback = function(v) list:SetVisible(v) end })
 ```
+
+## Feature list
+
+```lua
+local features = Window:FeatureList({})
+Section:Toggle({ Title = "Fly", Indicator = true, Icon = "world" })
+```
+
+Shows every enabled toggle that has `Indicator = true` or a hotkey, and every active Toggle-mode keybind. Each one is its own small card with an icon and the key on the right. The icon is the toggle's `Icon` or its page icon.
+
+Add your own rows with `features:Add("id", { Name = "Fly", Key = "F", Icon = "world" })` and remove them with `features:Drop("id")`.
+
+## Timers
+
+```lua
+local cd = Window:Timers({ Title = "Cooldowns" })
+cd:Start("Dash", 5, { Icon = "aimbot" })
+```
+
+The bar fills while the timer runs, then the row says Ready. `cd:Start` again restarts it, `cd:Stop(name)` removes the row. Options: `ReadyText` per timer.
+
+## Player list
+
+```lua
+Window:PlayerList({ Title = "Nearby", Max = 5, Range = 300, Close = 25 })
+```
+
+The closest players with their distance, refreshed twice a second. Players closer than `Close` studs get the accent color.
+
+For any other list use `Window:InfoList({ Title, Icon })` and fill it yourself: `list:Set(id, { Name = "Boss", Value = "12k HP", Active = true })`, `list:Remove(id)`, `list:Clear()`.
+
+## Notifications
+
+```lua
+Window:Notify({ Title = "Config saved", Text = "Stored in InFamous/default.json", Icon = "save", Duration = 4 })
+```
+
+Toasts stack in the bottom right corner. A bar shows the time left, a click closes a toast early, and the oldest one goes away when more than five are on screen. `Exora:Notify(...)` does the same for the current window.
+
+All cards have `SetVisible(on)` and `Destroy()`.

@@ -76,7 +76,7 @@ nav:
       - Hotkeys: hotkeys.md
       - Configs and flags: configs.md
       - 3D pin mode: pin.md
-      - Watermark and keybinds: overlays.md
+      - Indicators: overlays.md
       - Key system: key-system.md
   - Reference:
       - API reference: api.md
