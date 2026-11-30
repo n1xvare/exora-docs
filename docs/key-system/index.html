@@ -1218,7 +1218,7 @@
 
 
 <h1 id="key-system">Key system<a class="headerlink" href="#key-system" title="Permanent link">&para;</a></h1>
-<p>A key window in the menu's style. Call it before <code>CreateWindow</code>. It waits until the user enters a valid key and returns <code>true</code>, or returns <code>false</code> if they close it.</p>
+<p>A login card in the menu's style: the card rises in, its lines appear one after another, errors show up as small notes in the corner, and a working key turns the card into a spinner with a few status lines before the menu opens. Call it before <code>CreateWindow</code>. It waits until the user enters a valid key and returns <code>true</code>, or returns <code>false</code> if they close it.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kd">local</span><span class="w"> </span><span class="nv">Exora</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">loadstring</span><span class="p">(</span><span class="nv">game</span><span class="p">:</span><span class="nf">HttpGet</span><span class="p">(</span><span class="s2">"..."</span><span class="p">))()</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="kd">local</span><span class="w"> </span><span class="nv">ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">Exora</span><span class="p">:</span><span class="nf">KeySystem</span><span class="p">({</span>
@@ -1266,9 +1266,34 @@
 <td>none</td>
 </tr>
 <tr>
+<td><code>Heading</code></td>
+<td>string</td>
+<td><code>"Please log in to continue"</code></td>
+</tr>
+<tr>
 <td><code>Note</code></td>
 <td>string</td>
-<td>short hint text</td>
+<td>two short lines under the heading</td>
+</tr>
+<tr>
+<td><code>Placeholder</code></td>
+<td>string</td>
+<td><code>"License key"</code></td>
+</tr>
+<tr>
+<td><code>ButtonText</code></td>
+<td>string</td>
+<td><code>"Login"</code></td>
+</tr>
+<tr>
+<td><code>LinkText</code>, <code>LinkWord</code></td>
+<td>string</td>
+<td><code>"Don't have a key? Click here to "</code>, <code>"get one"</code></td>
+</tr>
+<tr>
+<td><code>LoadingSteps</code></td>
+<td>table of strings</td>
+<td>three status lines</td>
 </tr>
 <tr>
 <td><code>SaveKey</code></td>
@@ -1302,7 +1327,7 @@
 </tr>
 </tbody>
 </table>
-<p><strong>Get key</strong> copies <code>Link</code> to the clipboard. <strong>Continue</strong> (or Enter in the field) checks the key. A wrong key shakes the window and shows a message.</p>
+<p>The line under the button copies <code>Link</code> to the clipboard. <strong>Login</strong> (or Enter in the field) checks the key. An empty or wrong key shakes the card and shows a note in its corner.</p>
 <h2 id="checking-keys-on-a-server">Checking keys on a server<a class="headerlink" href="#checking-keys-on-a-server" title="Permanent link">&para;</a></h2>
 <p>Plain <code>Key</code> values sit inside your script, so anyone who reads the script can see them. For real protection check the key on your own server with <code>Check</code>:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nv">Exora</span><span class="p">:</span><span class="nf">KeySystem</span><span class="p">({</span>
