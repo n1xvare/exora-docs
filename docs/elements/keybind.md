@@ -40,4 +40,4 @@ aim:SetActive(false)
 print(aim:Get(), aim.Mode, aim.Active)
 ```
 
-The key is saved with [configs](../configs.md) when the element has a `Flag`. Every keybind shows up in the [keybind list](../overlays.md#keybind-list).
+The key is saved with [configs](../configs.md) when the element has a `Flag`. Active keybinds show up in the [Keybinds and Modules indicators](../overlays.md#filled-by-the-menu).

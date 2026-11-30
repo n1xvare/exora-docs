@@ -13,7 +13,7 @@ Everything on one page. `Exora` is what the loader returns.
 | `Exora:SetOpacity(v)` | | 0.2 to 1 |
 | `Exora:SaveConfig(name)` | boolean | |
 | `Exora:LoadConfig(name)` | boolean | |
-| `Exora:Notify(options)` | | toast on the current window |
+| `Exora:Notify(options)` | | notification on the current window |
 | `Exora:KeySystem(options)` | boolean | [Key system](key-system.md), waits for the user |
 | `Exora.Flags` | table | flag → current value |
 | `Exora.Options` | table | flag → element |
@@ -43,12 +43,7 @@ Everything on one page. `Exora` is what the loader returns.
 | `Window:SetSnap(on)` | | |
 | `Window:SetPinBar(on)` | | |
 | `Window:PushPinned(studs)` | | |
-| `Window:Watermark(options)` | Watermark | [Indicators](overlays.md#watermark) |
-| `Window:KeybindList(options)` | KeybindList | [Indicators](overlays.md#keybind-list) |
-| `Window:FeatureList(options)` | FeatureList | [Indicators](overlays.md#feature-list) |
-| `Window:Timers(options)` | Timers | [Indicators](overlays.md#timers) |
-| `Window:PlayerList(options)` | list | [Indicators](overlays.md#player-list) |
-| `Window:InfoList(options)` | list | [Indicators](overlays.md#player-list) |
+| `Window:Indicators(options)` | HUD | [Indicators](overlays.md) |
 | `Window:Notify(options)` | | [Indicators](overlays.md#notifications) |
 | `Window:Destroy()` | | |
 | `Window.Visible`, `Window.Pinned` | boolean | read only |
