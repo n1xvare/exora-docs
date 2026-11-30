@@ -1,11 +1,10 @@
 # Indicators
 
-HUD widgets in the menu's accent color: watermark, active modules, keybinds, cooldowns, notifications, effects, spectators, a player card and a radar. Each widget is its own plate in front of the camera, so it is sharp and can lean toward you like a cockpit HUD, or stay straight.
+HUD widgets in the menu's accent color: watermark, active modules, keybinds, cooldowns, notifications, effects, spectators, a player card and a radar. They use the menu's look: dark plates with a warm glow, accent gradients on icons, keys and bars, and small animations.
 
 ```lua
 local HUD = Window:Indicators({
     Widgets = { Watermark = true, Modules = true, Keybinds = true, Cooldowns = true },
-    Tilt = 23,        -- 0 = everything straight
     Blur = true,      -- blurred glass behind the widgets
 })
 ```
@@ -13,8 +12,6 @@ local HUD = Window:Indicators({
 | Option | Type | Default |
 |---|---|---|
 | `Widgets` | table of names | Watermark, Modules, Keybinds, Cooldowns |
-| `Tilt` | number or `0` | `23` |
-| `Straight` | table of names | none (these widgets stay flat) |
 | `Blur` | boolean | `true` |
 | `Opacity` | number | `0.72` |
 | `Scale` | number | follows the screen height |
@@ -25,7 +22,7 @@ Widget names: `Watermark`, `Modules`, `Keybinds`, `Cooldowns`, `Notifications`, 
 
 ## Edit mode
 
-Press **Insert**. Drag a widget anywhere, drop it near the left or right edge to dock it in that column. **Right click** a widget to switch it between tilted and straight. The cross in a header hides the widget. `HUD:SaveLayout()` and `HUD:LoadLayout()` keep the layout between runs.
+Press **Insert**. Drag a widget anywhere, drop it near the left or right edge to dock it in that column. The cross in a header hides the widget. `HUD:SaveLayout()` and `HUD:LoadLayout()` keep the layout between runs.
 
 ## Filled by the menu
 
@@ -39,8 +36,6 @@ Pick an icon for a toggle with `Icon`: `Section:Toggle({ Title = "Bunnyhop", Ind
 
 ```lua
 HUD:Show("Radar", true)
-HUD:SetTilt("Watermark", false)            -- straight
-HUD:Set("Perspective", false)              -- all straight
 HUD:Set("Blur", false)
 HUD:AddModule("Fly", "bolt", "F")          HUD:RemoveModule("Fly")
 HUD:AddCooldown("Dash", "run", Color3.fromRGB(255, 96, 96), 5)
