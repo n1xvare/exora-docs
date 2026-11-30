@@ -1,6 +1,6 @@
 # Key system
 
-A key window in the menu's style. Call it before `CreateWindow`. It waits until the user enters a valid key and returns `true`, or returns `false` if they close it.
+A login card in the menu's style: the card rises in, its lines appear one after another, errors show up as small notes in the corner, and a working key turns the card into a spinner with a few status lines before the menu opens. Call it before `CreateWindow`. It waits until the user enters a valid key and returns `true`, or returns `false` if they close it.
 
 ```lua
 local Exora = loadstring(game:HttpGet("..."))()
@@ -23,7 +23,12 @@ local Window = Exora:CreateWindow({ Title = "My Script" })
 | `Key` | string or table | none |
 | `Check` | `function(key)` | none |
 | `Link` | string | none |
-| `Note` | string | short hint text |
+| `Heading` | string | `"Please log in to continue"` |
+| `Note` | string | two short lines under the heading |
+| `Placeholder` | string | `"License key"` |
+| `ButtonText` | string | `"Login"` |
+| `LinkText`, `LinkWord` | string | `"Don't have a key? Click here to "`, `"get one"` |
+| `LoadingSteps` | table of strings | three status lines |
 | `SaveKey` | boolean | `true` |
 | `FileName` | string | `"key"` |
 | `Theme` | `"Dark"` or `"Light"` | `"Dark"` |
@@ -31,7 +36,7 @@ local Window = Exora:CreateWindow({ Title = "My Script" })
 | `Callback` | `function(ok)` | none |
 | `OnGetKey` | `function(link)` | none |
 
-**Get key** copies `Link` to the clipboard. **Continue** (or Enter in the field) checks the key. A wrong key shakes the window and shows a message.
+The line under the button copies `Link` to the clipboard. **Login** (or Enter in the field) checks the key. An empty or wrong key shakes the card and shows a note in its corner.
 
 ## Checking keys on a server
 
