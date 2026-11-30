@@ -917,10 +917,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#watermark" class="md-nav__link">
+  <a href="#edit-mode" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Watermark
+        Edit mode
       
     </span>
   </a>
@@ -928,10 +928,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#keybind-list" class="md-nav__link">
+  <a href="#filled-by-the-menu" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Keybind list
+        Filled by the menu
       
     </span>
   </a>
@@ -939,32 +939,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#feature-list" class="md-nav__link">
+  <a href="#calls" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Feature list
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#timers" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Timers
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#player-list" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Player list
+        Calls
       
     </span>
   </a>
@@ -1223,10 +1201,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#watermark" class="md-nav__link">
+  <a href="#edit-mode" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Watermark
+        Edit mode
       
     </span>
   </a>
@@ -1234,10 +1212,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#keybind-list" class="md-nav__link">
+  <a href="#filled-by-the-menu" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Keybind list
+        Filled by the menu
       
     </span>
   </a>
@@ -1245,32 +1223,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#feature-list" class="md-nav__link">
+  <a href="#calls" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Feature list
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#timers" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Timers
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#player-list" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Player list
+        Calls
       
     </span>
   </a>
@@ -1306,13 +1262,12 @@
 
 
 <h1 id="indicators">Indicators<a class="headerlink" href="#indicators" title="Permanent link">&para;</a></h1>
-<p>Small cards with the same look as the menu. They stack by themselves in two columns: the watermark, features, notifications and timers on the left, the player list and keybinds on the right. Rows slide in and out and the cards resize smoothly. They stay on screen when the menu is hidden.</p>
-<p>Both columns are slightly turned inward in 3D, like a HUD in a car. Set the angle with <code>IndicatorTilt</code> in <code>CreateWindow</code> (default <code>14</code>, <code>0</code> for flat cards). Drag a card to take it out of its column, the cross in a card's header hides it. Pass <code>Dock = "Left"</code> or <code>"Right"</code> to move a card to the other column, or <code>Position = UDim2</code> for a flat card at a fixed spot.</p>
-<h2 id="watermark">Watermark<a class="headerlink" href="#watermark" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kd">local</span><span class="w"> </span><span class="nv">wm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">Window</span><span class="p">:</span><span class="nf">Watermark</span><span class="p">({</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span><span class="nv">Text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"My Script"</span><span class="p">,</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="nv">Segments</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s2">"fps"</span><span class="p">,</span><span class="w"> </span><span class="s2">"ping"</span><span class="p">,</span><span class="w"> </span><span class="s2">"time"</span><span class="w"> </span><span class="p">},</span>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="p">})</span>
+<p>HUD widgets in the menu's accent color: watermark, active modules, keybinds, cooldowns, notifications, effects, spectators, a player card and a radar. Each widget is its own plate in front of the camera, so it is sharp and can lean toward you like a cockpit HUD, or stay straight.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kd">local</span><span class="w"> </span><span class="nv">HUD</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">Window</span><span class="p">:</span><span class="nf">Indicators</span><span class="p">({</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span><span class="nv">Widgets</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">Watermark</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="nv">Modules</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="nv">Keybinds</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="nv">Cooldowns</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">},</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="nv">Tilt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">23</span><span class="p">,</span><span class="w">        </span><span class="c1">-- 0 = everything straight</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="nv">Blur</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">      </span><span class="c1">-- blurred glass behind the widgets</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="p">})</span>
 </code></pre></div>
 <table>
 <thead>
@@ -1324,107 +1279,75 @@
 </thead>
 <tbody>
 <tr>
-<td><code>Text</code></td>
-<td>string</td>
-<td>window title</td>
+<td><code>Widgets</code></td>
+<td>table of names</td>
+<td>Watermark, Modules, Keybinds, Cooldowns</td>
 </tr>
 <tr>
-<td><code>Segments</code></td>
-<td>table</td>
-<td><code>{ "fps", "ping", "time" }</code></td>
+<td><code>Tilt</code></td>
+<td>number or <code>0</code></td>
+<td><code>23</code></td>
 </tr>
 <tr>
-<td><code>Position</code></td>
-<td>UDim2</td>
-<td>docked in the left column</td>
+<td><code>Straight</code></td>
+<td>table of names</td>
+<td>none (these widgets stay flat)</td>
 </tr>
 <tr>
-<td><code>Size</code></td>
-<td>number</td>
-<td><code>1</code></td>
-</tr>
-<tr>
-<td><code>Visible</code></td>
+<td><code>Blur</code></td>
 <td>boolean</td>
 <td><code>true</code></td>
 </tr>
-</tbody>
-</table>
-<p>Built-in segments are <code>"fps"</code>, <code>"ping"</code>, <code>"time"</code>, <code>"user"</code> and <code>"game"</code>. A segment can also be a function that returns a string, it's called twice a second:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nv">wm</span><span class="p">:</span><span class="nf">SetSegments</span><span class="p">({</span><span class="w"> </span><span class="s2">"fps"</span><span class="p">,</span><span class="w"> </span><span class="kr">function</span><span class="p">()</span><span class="w"> </span><span class="kr">return</span><span class="w"> </span><span class="o">#</span><span class="nv">game</span><span class="p">.</span><span class="py">Players</span><span class="p">:</span><span class="nf">GetPlayers</span><span class="p">()</span><span class="w"> </span><span class="o">..</span><span class="w"> </span><span class="s2">" players"</span><span class="w"> </span><span class="kr">end</span><span class="w"> </span><span class="p">})</span>
-</code></pre></div>
-<p>Methods: <code>wm:SetText(text)</code>, <code>wm:SetSegments(list)</code>, <code>wm:SetVisible(on)</code>, <code>wm:Destroy()</code>.</p>
-<h2 id="keybind-list">Keybind list<a class="headerlink" href="#keybind-list" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kd">local</span><span class="w"> </span><span class="nv">list</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">Window</span><span class="p">:</span><span class="nf">KeybindList</span><span class="p">({</span><span class="w"> </span><span class="nv">OnlyActive</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="w"> </span><span class="p">})</span>
-</code></pre></div>
-<p>It lists every <a href="../elements/keybind/">Keybind</a> element and every toggle bound in the <a href="../hotkeys/">hotkey manager</a>. Active binds get an accent dot and a highlighted key, the counter in the corner shows how many are on.</p>
-<table>
-<thead>
 <tr>
-<th>Option</th>
-<th>Type</th>
-<th>Default</th>
+<td><code>Opacity</code></td>
+<td>number</td>
+<td><code>0.72</code></td>
 </tr>
-</thead>
-<tbody>
 <tr>
-<td><code>Title</code></td>
+<td><code>Scale</code></td>
+<td>number</td>
+<td>follows the screen height</td>
+</tr>
+<tr>
+<td><code>Title</code>, <code>Subtitle</code></td>
 <td>string</td>
-<td><code>"Keybinds"</code></td>
+<td>the window's</td>
 </tr>
 <tr>
-<td><code>OnlyActive</code></td>
-<td>boolean</td>
-<td><code>false</code></td>
-</tr>
-<tr>
-<td><code>Position</code></td>
-<td>UDim2</td>
-<td>docked in the right column</td>
-</tr>
-<tr>
-<td><code>Width</code></td>
-<td>number</td>
-<td><code>158</code></td>
-</tr>
-<tr>
-<td><code>Size</code></td>
-<td>number</td>
-<td><code>1</code></td>
-</tr>
-<tr>
-<td><code>Visible</code></td>
-<td>boolean</td>
-<td><code>true</code></td>
+<td><code>EditKey</code></td>
+<td>KeyCode</td>
+<td><code>Insert</code></td>
 </tr>
 </tbody>
 </table>
-<p>Methods: <code>list:SetVisible(on)</code>, <code>list:SetOnlyActive(on)</code>, <code>list:Destroy()</code>.</p>
-<p>A common setup is a toggle for each card in your settings page:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nv">Section</span><span class="p">:</span><span class="nf">Toggle</span><span class="p">({</span><span class="w"> </span><span class="nv">Title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Watermark"</span><span class="p">,</span><span class="w"> </span><span class="nv">Default</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="nv">Callback</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="nv">v</span><span class="p">)</span><span class="w"> </span><span class="nv">wm</span><span class="p">:</span><span class="nf">SetVisible</span><span class="p">(</span><span class="nv">v</span><span class="p">)</span><span class="w"> </span><span class="kr">end</span><span class="w"> </span><span class="p">})</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="nv">Section</span><span class="p">:</span><span class="nf">Toggle</span><span class="p">({</span><span class="w"> </span><span class="nv">Title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Keybind list"</span><span class="p">,</span><span class="w"> </span><span class="nv">Default</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="nv">Callback</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="nv">v</span><span class="p">)</span><span class="w"> </span><span class="nv">list</span><span class="p">:</span><span class="nf">SetVisible</span><span class="p">(</span><span class="nv">v</span><span class="p">)</span><span class="w"> </span><span class="kr">end</span><span class="w"> </span><span class="p">})</span>
+<p>Widget names: <code>Watermark</code>, <code>Modules</code>, <code>Keybinds</code>, <code>Cooldowns</code>, <code>Notifications</code>, <code>Effects</code>, <code>Spectators</code>, <code>Player</code>, <code>Radar</code>.</p>
+<h2 id="edit-mode">Edit mode<a class="headerlink" href="#edit-mode" title="Permanent link">&para;</a></h2>
+<p>Press <strong>Insert</strong>. Drag a widget anywhere, drop it near the left or right edge to dock it in that column. <strong>Right click</strong> a widget to switch it between tilted and straight. The cross in a header hides the widget. <code>HUD:SaveLayout()</code> and <code>HUD:LoadLayout()</code> keep the layout between runs.</p>
+<h2 id="filled-by-the-menu">Filled by the menu<a class="headerlink" href="#filled-by-the-menu" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Modules</strong> shows every enabled toggle that has <code>Indicator = true</code> or a hotkey, and active Toggle-mode keybinds.</li>
+<li><strong>Keybinds</strong> shows the active binds with their keys.</li>
+<li>The accent follows <code>Exora:SetAccent</code> and the color picker.</li>
+</ul>
+<p>Pick an icon for a toggle with <code>Icon</code>: <code>Section:Toggle({ Title = "Bunnyhop", Indicator = true, Icon = "hop" })</code>.</p>
+<h2 id="calls">Calls<a class="headerlink" href="#calls" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nv">HUD</span><span class="p">:</span><span class="nf">Show</span><span class="p">(</span><span class="s2">"Radar"</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">)</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nv">HUD</span><span class="p">:</span><span class="nf">SetTilt</span><span class="p">(</span><span class="s2">"Watermark"</span><span class="p">,</span><span class="w"> </span><span class="kc">false</span><span class="p">)</span><span class="w">            </span><span class="c1">-- straight</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="nv">HUD</span><span class="p">:</span><span class="nf">Set</span><span class="p">(</span><span class="s2">"Perspective"</span><span class="p">,</span><span class="w"> </span><span class="kc">false</span><span class="p">)</span><span class="w">              </span><span class="c1">-- all straight</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="nv">HUD</span><span class="p">:</span><span class="nf">Set</span><span class="p">(</span><span class="s2">"Blur"</span><span class="p">,</span><span class="w"> </span><span class="kc">false</span><span class="p">)</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="nv">HUD</span><span class="p">:</span><span class="nf">AddModule</span><span class="p">(</span><span class="s2">"Fly"</span><span class="p">,</span><span class="w"> </span><span class="s2">"bolt"</span><span class="p">,</span><span class="w"> </span><span class="s2">"F"</span><span class="p">)</span><span class="w">          </span><span class="nv">HUD</span><span class="p">:</span><span class="nf">RemoveModule</span><span class="p">(</span><span class="s2">"Fly"</span><span class="p">)</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="nv">HUD</span><span class="p">:</span><span class="nf">AddCooldown</span><span class="p">(</span><span class="s2">"Dash"</span><span class="p">,</span><span class="w"> </span><span class="s2">"run"</span><span class="p">,</span><span class="w"> </span><span class="nv">Color3</span><span class="p">.</span><span class="nf">fromRGB</span><span class="p">(</span><span class="mi">255</span><span class="p">,</span><span class="w"> </span><span class="mi">96</span><span class="p">,</span><span class="w"> </span><span class="mi">96</span><span class="p">),</span><span class="w"> </span><span class="mi">5</span><span class="p">)</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="nv">HUD</span><span class="p">:</span><span class="nf">TriggerCooldown</span><span class="p">(</span><span class="s2">"Dash"</span><span class="p">)</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="nv">HUD</span><span class="p">:</span><span class="nf">AddEffect</span><span class="p">(</span><span class="s2">"Speed boost"</span><span class="p">,</span><span class="w"> </span><span class="s2">"run"</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="p">)</span>
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="nv">HUD</span><span class="p">:</span><span class="nf">AddSpectator</span><span class="p">(</span><span class="s2">"Name"</span><span class="p">)</span><span class="w">                   </span><span class="nv">HUD</span><span class="p">:</span><span class="nf">RemoveSpectator</span><span class="p">(</span><span class="s2">"Name"</span><span class="p">)</span>
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="nv">HUD</span><span class="p">:</span><span class="nf">SetPlayer</span><span class="p">({</span><span class="w"> </span><span class="nv">Weapon</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"AK-47"</span><span class="p">,</span><span class="w"> </span><span class="nv">Ammo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"24 / 90"</span><span class="p">,</span><span class="w"> </span><span class="nv">Kills</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">18</span><span class="w"> </span><span class="p">})</span>
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="nv">HUD</span><span class="p">:</span><span class="nf">SetEditMode</span><span class="p">(</span><span class="kc">true</span><span class="p">)</span>
 </code></pre></div>
-<h2 id="feature-list">Feature list<a class="headerlink" href="#feature-list" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kd">local</span><span class="w"> </span><span class="nv">features</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">Window</span><span class="p">:</span><span class="nf">FeatureList</span><span class="p">({})</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="nv">Section</span><span class="p">:</span><span class="nf">Toggle</span><span class="p">({</span><span class="w"> </span><span class="nv">Title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Fly"</span><span class="p">,</span><span class="w"> </span><span class="nv">Indicator</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="nv">Icon</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"world"</span><span class="w"> </span><span class="p">})</span>
-</code></pre></div>
-<p>Shows every enabled toggle that has <code>Indicator = true</code> or a hotkey, and every active Toggle-mode keybind. Each one is its own small card with an icon and the key on the right. The icon is the toggle's <code>Icon</code> or its page icon.</p>
-<p>Add your own rows with <code>features:Add("id", { Name = "Fly", Key = "F", Icon = "world" })</code> and remove them with <code>features:Drop("id")</code>.</p>
-<h2 id="timers">Timers<a class="headerlink" href="#timers" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kd">local</span><span class="w"> </span><span class="nv">cd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">Window</span><span class="p">:</span><span class="nf">Timers</span><span class="p">({</span><span class="w"> </span><span class="nv">Title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Cooldowns"</span><span class="w"> </span><span class="p">})</span>
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="nv">cd</span><span class="p">:</span><span class="nf">Start</span><span class="p">(</span><span class="s2">"Dash"</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">Icon</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"aimbot"</span><span class="w"> </span><span class="p">})</span>
-</code></pre></div>
-<p>The bar fills while the timer runs, then the row says Ready. <code>cd:Start</code> again restarts it, <code>cd:Stop(name)</code> removes the row. Options: <code>ReadyText</code> per timer.</p>
-<h2 id="player-list">Player list<a class="headerlink" href="#player-list" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nv">Window</span><span class="p">:</span><span class="nf">PlayerList</span><span class="p">({</span><span class="w"> </span><span class="nv">Title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Nearby"</span><span class="p">,</span><span class="w"> </span><span class="nv">Max</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="nv">Range</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">300</span><span class="p">,</span><span class="w"> </span><span class="nv">Close</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">25</span><span class="w"> </span><span class="p">})</span>
-</code></pre></div>
-<p>The closest players with their distance, refreshed twice a second. Players closer than <code>Close</code> studs get the accent color.</p>
-<p>For any other list use <code>Window:InfoList({ Title, Icon })</code> and fill it yourself: <code>list:Set(id, { Name = "Boss", Value = "12k HP", Active = true })</code>, <code>list:Remove(id)</code>, <code>list:Clear()</code>.</p>
+<p>Icons: <code>user</code>, <code>users</code>, <code>eye</code>, <code>keyboard</code>, <code>flask</code>, <code>heart</code>, <code>kill</code>, <code>skull</code>, <code>grenade</code>, <code>smoke</code>, <code>flash</code>, <code>bolt</code>, <code>target</code>, <code>sun</code>, <code>clockback</code>, <code>peek</code>, <code>recoil</code>, <code>hop</code>, <code>glow</code>, <code>shield</code>, <code>arrow</code>, <code>run</code>, <code>crosshair</code>, <code>ghost</code>, <code>dot</code>, <code>wifi</code>, <code>gear</code>, <code>monitor</code>, <code>cpu</code>, <code>clock</code>.</p>
 <h2 id="notifications">Notifications<a class="headerlink" href="#notifications" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="nv">Window</span><span class="p">:</span><span class="nf">Notify</span><span class="p">({</span><span class="w"> </span><span class="nv">Title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Config saved"</span><span class="p">,</span><span class="w"> </span><span class="nv">Text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Stored in InFamous/default.json"</span><span class="p">,</span><span class="w"> </span><span class="nv">Icon</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"save"</span><span class="p">,</span><span class="w"> </span><span class="nv">Duration</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="p">})</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nv">Window</span><span class="p">:</span><span class="nf">Notify</span><span class="p">({</span><span class="w"> </span><span class="nv">Title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Config saved"</span><span class="p">,</span><span class="w"> </span><span class="nv">Text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Stored in InFamous/default.json"</span><span class="p">,</span><span class="w"> </span><span class="nv">Icon</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"shield"</span><span class="p">,</span><span class="w"> </span><span class="nv">Duration</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="p">})</span>
 </code></pre></div>
-<p>Notifications show up in the left column as small cards with a countdown and a thin bar. A click closes one early, and the oldest goes away when more than four are on screen. <code>Exora:Notify(...)</code> does the same for the current window.</p>
-<p>All cards have <code>SetVisible(on)</code> and <code>Destroy()</code>.</p>
+<p>They show up in the Notifications widget with a countdown and a bar. The widget appears by itself and hides when it's empty. <code>Exora:Notify(...)</code> does the same.</p>
 
 
 
