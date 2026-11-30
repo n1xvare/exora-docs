@@ -1,6 +1,8 @@
 # Indicators
 
-Small cards with the same look as the menu. Rows slide in and out and the cards resize smoothly. They live outside the window, so they stay on screen when the menu is hidden. Drag them anywhere with the mouse.
+Small cards with the same look as the menu. They stack by themselves in two columns: the watermark, features, notifications and timers on the left, the player list and keybinds on the right. Rows slide in and out and the cards resize smoothly. They stay on screen when the menu is hidden.
+
+Both columns are slightly turned inward in 3D, like a HUD in a car. Set the angle with `IndicatorTilt` in `CreateWindow` (default `14`, `0` for flat cards). Drag a card to take it out of its column, the cross in a card's header hides it. Pass `Dock = "Left"` or `"Right"` to move a card to the other column, or `Position = UDim2` for a flat card at a fixed spot.
 
 ## Watermark
 
@@ -15,7 +17,7 @@ local wm = Window:Watermark({
 |---|---|---|
 | `Text` | string | window title |
 | `Segments` | table | `{ "fps", "ping", "time" }` |
-| `Position` | UDim2 | top left corner |
+| `Position` | UDim2 | docked in the left column |
 | `Size` | number | `1` |
 | `Visible` | boolean | `true` |
 
@@ -39,7 +41,7 @@ It lists every [Keybind](elements/keybind.md) element and every toggle bound in 
 |---|---|---|
 | `Title` | string | `"Keybinds"` |
 | `OnlyActive` | boolean | `false` |
-| `Position` | UDim2 | middle of the left edge |
+| `Position` | UDim2 | docked in the right column |
 | `Width` | number | `158` |
 | `Size` | number | `1` |
 | `Visible` | boolean | `true` |
@@ -89,6 +91,6 @@ For any other list use `Window:InfoList({ Title, Icon })` and fill it yourself: 
 Window:Notify({ Title = "Config saved", Text = "Stored in InFamous/default.json", Icon = "save", Duration = 4 })
 ```
 
-Toasts stack in the bottom right corner. A bar shows the time left, a click closes a toast early, and the oldest one goes away when more than five are on screen. `Exora:Notify(...)` does the same for the current window.
+Notifications show up in the left column as small cards with a countdown and a thin bar. A click closes one early, and the oldest goes away when more than four are on screen. `Exora:Notify(...)` does the same for the current window.
 
 All cards have `SetVisible(on)` and `Destroy()`.
