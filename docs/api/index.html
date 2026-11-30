@@ -13,7 +13,7 @@
         <link rel="canonical" href="https://n1xvare.github.io/exora-docs/docs/api/">
       
       
-        <link rel="prev" href="../pin/">
+        <link rel="prev" href="../key-system/">
       
       
         <link rel="next" href="../icons/">
@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../assets/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
     
       
@@ -31,10 +31,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
       
       
 
@@ -621,6 +621,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../elements/keybind/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Keybind
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -807,6 +835,62 @@
     
   
     3D pin mode
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../overlays/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Watermark and keybinds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../key-system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Key system
   
 
     
@@ -1247,6 +1331,11 @@
 <td></td>
 </tr>
 <tr>
+<td><code>Exora:KeySystem(options)</code></td>
+<td>boolean</td>
+<td><a href="../key-system/">Key system</a>, waits for the user</td>
+</tr>
+<tr>
 <td><code>Exora.Flags</code></td>
 <td>table</td>
 <td>flag → current value</td>
@@ -1374,6 +1463,16 @@
 <td></td>
 </tr>
 <tr>
+<td><code>Window:Watermark(options)</code></td>
+<td>Watermark</td>
+<td><a href="../overlays/#watermark">Overlays</a></td>
+</tr>
+<tr>
+<td><code>Window:KeybindList(options)</code></td>
+<td>KeybindList</td>
+<td><a href="../overlays/#keybind-list">Overlays</a></td>
+</tr>
+<tr>
 <td><code>Window:Destroy()</code></td>
 <td></td>
 <td></td>
@@ -1477,6 +1576,10 @@
 <td><code>Section:Label(text)</code></td>
 <td><a href="../elements/button-label/#label">Label</a></td>
 </tr>
+<tr>
+<td><code>Section:Keybind(options)</code></td>
+<td><a href="../elements/keybind/">Keybind</a></td>
+</tr>
 </tbody>
 </table>
 <h2 id="elements">Elements<a class="headerlink" href="#elements" title="Permanent link">&para;</a></h2>
@@ -1545,7 +1648,7 @@
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../pin/" class="md-footer__link md-footer__link--prev" aria-label="Previous: 3D pin mode">
+          <a href="../key-system/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Key system">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -1555,7 +1658,7 @@
                 Previous
               </span>
               <div class="md-ellipsis">
-                3D pin mode
+                Key system
               </div>
             </div>
           </a>
@@ -1609,11 +1712,11 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.tracking", "navigation.sections", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.tracking", "navigation.sections", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
   
-      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
       
     
   <script>
