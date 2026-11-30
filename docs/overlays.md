@@ -1,57 +1,49 @@
 # Indicators
 
-HUD widgets in the menu's accent color: watermark, active modules, keybinds, cooldowns, notifications, effects, spectators, a player card and a radar. They use the menu's look: dark plates with a warm glow, accent gradients on icons, keys and bars, and small animations.
+A compact HUD in the menu's accent color: a watermark line, the list of enabled features, keybinds, spectators, cooldowns and notifications. Small type, one accent line on top of each box, quiet motion. Boxes stack in a left and a right column, and boxes in one column share a width.
+
+![Indicators](assets/hud.png){ .shot }
 
 ```lua
 local HUD = Window:Indicators({
     Widgets = { Watermark = true, Modules = true, Keybinds = true, Cooldowns = true },
-    Blur = true,      -- blurred glass behind the widgets
 })
 ```
 
 | Option | Type | Default |
 |---|---|---|
 | `Widgets` | table of names | Watermark, Modules, Keybinds, Cooldowns |
-| `Blur` | boolean | `true` |
-| `Opacity` | number | `0.72` |
-| `Scale` | number | follows the screen height |
+| `Scale` | number | `1` (on top of the screen size) |
 | `Title`, `Subtitle` | string | the window's |
 | `EditKey` | KeyCode | `Insert` |
 
-Widget names: `Watermark`, `Modules`, `Keybinds`, `Cooldowns`, `Notifications`, `Effects`, `Spectators`, `Player`, `Radar`.
-
-## Edit mode
-
-Press **Insert**. Drag a widget anywhere, drop it near the left or right edge to dock it in that column. The cross in a header hides the widget. `HUD:SaveLayout()` and `HUD:LoadLayout()` keep the layout between runs.
+Boxes: `Watermark`, `Modules`, `Keybinds`, `Spectators`, `Cooldowns`.
 
 ## Filled by the menu
 
-- **Modules** shows every enabled toggle that has `Indicator = true` or a hotkey, and active Toggle-mode keybinds.
-- **Keybinds** shows the active binds with their keys.
+- **Modules** lists every enabled toggle that has `Indicator = true` or a hotkey, and active Toggle-mode keybinds. The longest name is on top, the key is in brackets.
+- **Keybinds** lists the active binds with their key or mode.
 - The accent follows `Exora:SetAccent` and the color picker.
 
-Pick an icon for a toggle with `Icon`: `Section:Toggle({ Title = "Bunnyhop", Indicator = true, Icon = "hop" })`.
+## Edit mode
+
+Press **Insert**. Drag a box anywhere, drop it near the left or right edge to dock it in that column. `HUD:SaveLayout()` and `HUD:LoadLayout()` keep the layout between runs.
 
 ## Calls
 
 ```lua
-HUD:Show("Radar", true)
-HUD:Set("Blur", false)
-HUD:AddModule("Fly", "bolt", "F")          HUD:RemoveModule("Fly")
-HUD:AddCooldown("Dash", "run", Color3.fromRGB(255, 96, 96), 5)
-HUD:TriggerCooldown("Dash")
-HUD:AddEffect("Speed boost", "run", 8)
+HUD:Show("Spectators", true)
+HUD:AddModule("Fly", nil, "F")             HUD:RemoveModule("Fly")
+HUD:AddKeybind("Thirdperson", nil, "MMB")  HUD:RemoveKeybind("Thirdperson")
 HUD:AddSpectator("Name")                   HUD:RemoveSpectator("Name")
-HUD:SetPlayer({ Weapon = "AK-47", Ammo = "24 / 90", Kills = 18 })
+HUD:AddCooldown("Dash", nil, nil, 5)       HUD:TriggerCooldown("Dash")
 HUD:SetEditMode(true)
 ```
-
-Icons: `user`, `users`, `eye`, `keyboard`, `flask`, `heart`, `kill`, `skull`, `grenade`, `smoke`, `flash`, `bolt`, `target`, `sun`, `clockback`, `peek`, `recoil`, `hop`, `glow`, `shield`, `arrow`, `run`, `crosshair`, `ghost`, `dot`, `wifi`, `gear`, `monitor`, `cpu`, `clock`.
 
 ## Notifications
 
 ```lua
-Window:Notify({ Title = "Config saved", Text = "Stored in InFamous/default.json", Icon = "shield", Duration = 4 })
+Window:Notify({ Title = "Config saved", Text = "InFamous/default.json", Duration = 4 })
 ```
 
-They show up in the Notifications widget with a countdown and a bar. The widget appears by itself and hides when it's empty. `Exora:Notify(...)` does the same.
+Small boxes stack in the bottom right corner, a line under each one shows the time left. `Exora:Notify(...)` does the same.
