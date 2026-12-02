@@ -56,4 +56,4 @@ Exora:KeySystem({
 
 ## Saved key
 
-With `SaveKey` on, a working key is written to `InFamous/key.txt` in the executor's workspace and checked again on the next run, so the user only types it once. If the saved key stops working, the window shows up again. Delete the file to test the window yourself.
+With `SaveKey` on, a working key is written to `Exora/key.txt` in the executor's workspace and checked again on the next run, so the user only types it once. If the saved key stops working, the window shows up again. Delete the file to test the window yourself.

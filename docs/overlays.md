@@ -43,7 +43,7 @@ HUD:SetEditMode(true)
 ## Notifications
 
 ```lua
-Window:Notify({ Title = "Config saved", Text = "InFamous/default.json", Duration = 4 })
+Window:Notify({ Title = "Config saved", Text = "Exora/default.json", Duration = 4 })
 ```
 
 Small boxes stack in the bottom right corner, a slider-like line under each one shows the time left. `Exora:Notify(...)` does the same.
